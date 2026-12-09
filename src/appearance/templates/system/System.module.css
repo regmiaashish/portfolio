@@ -572,4 +572,22 @@
   .menuRight {
     display: none;
   }
+
+  /* Phones: the menu wraps onto a second row instead of hiding links off the edge. */
+  .menu {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 2px;
+    padding-block: 6px;
+  }
+
+  .menuNav {
+    flex-basis: 100%;
+    overflow: visible;
+  }
+
+  .menuNav ul {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
 }

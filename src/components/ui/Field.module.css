@@ -1,6 +1,13 @@
 .field {
   display: grid;
+  /* One column that may shrink below its content's width (a file picker won't), so fields
+     never push the page sideways on a phone. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
+}
+
+.field input[type="file"] {
+  max-width: 100%;
 }
 
 .label {
