@@ -1,7 +1,7 @@
 import { type ChangeEvent, type FocusEvent, type FormEvent, useEffect, useRef, useState } from "react";
 
 import { useContent } from "../../hooks/useContent";
-import { useTheme } from "../../hooks/useTheme";
+import { useAppearance } from "../../appearance/appearance";
 import { useTurnstile } from "../../hooks/useTurnstile";
 import { ApiError, request } from "../../lib/api";
 import {
@@ -30,7 +30,7 @@ const DEFAULT_SUCCESS = "Thanks! Your message is on its way.";
 type Status = "idle" | "sending" | "success" | "error";
 
 export function ContactForm() {
-  const { theme } = useTheme();
+  const { scheme: theme } = useAppearance();
   const { profile } = useContent().content;
   // The container setter is kept apart: it's used as a `ref`, and the React Compiler treats any
   // object a ref is read from as a ref, which would make every other turnstile.* read "unsafe".

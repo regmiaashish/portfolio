@@ -47,7 +47,7 @@ describe("contentSecurityPolicy", () => {
   it("allows the API only where the site uses it", () => {
     expect(directive(csp, "connect-src")).toContain(API);
     expect(directive(csp, "img-src")).toContain(API);
-    expect(directive(csp, "frame-src")).toEqual([API, TURNSTILE_ORIGIN]);
+    expect(directive(csp, "frame-src")).toEqual(["'self'", API, TURNSTILE_ORIGIN]);
     expect(directive(csp, "script-src")).not.toContain(API);
   });
 
@@ -66,7 +66,7 @@ describe("contentSecurityPolicy", () => {
 
   it("locks down plugins, framing, base and form targets", () => {
     expect(directive(csp, "object-src")).toEqual(["'none'"]);
-    expect(directive(csp, "frame-ancestors")).toEqual(["'none'"]);
+    expect(directive(csp, "frame-ancestors")).toEqual(["'self'"]);
     expect(directive(csp, "base-uri")).toEqual(["'self'"]);
     expect(directive(csp, "form-action")).toEqual(["'self'"]);
     expect(directive(csp, "upgrade-insecure-requests")).toEqual([]);
@@ -101,7 +101,7 @@ describe("renderHeaders", () => {
     for (const header of [
       "X-Content-Type-Options: nosniff",
       "Referrer-Policy: strict-origin-when-cross-origin",
-      "X-Frame-Options: DENY",
+      "X-Frame-Options: SAMEORIGIN",
       "Cross-Origin-Opener-Policy: same-origin",
       "Strict-Transport-Security: max-age=31536000",
     ]) {

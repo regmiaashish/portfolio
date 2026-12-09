@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { useTerminalVoice } from "../../appearance/voice";
 import { Container } from "./Container";
 import styles from "./Layout.module.css";
 
@@ -19,6 +20,7 @@ interface SectionProps {
 /** A landmark section with a heading that names it for assistive technology. */
 export function Section({ id, title, intro, label, action, plain, children }: SectionProps) {
   const headingId = `${id}-heading`;
+  const terminal = useTerminalVoice();
   return (
     <section
       id={id}
@@ -28,7 +30,7 @@ export function Section({ id, title, intro, label, action, plain, children }: Se
       <Container>
         <div className={styles.sectionHeader}>
           <div className={styles.sectionTitle}>
-            {label && <p className={`mono ${styles.label}`}>{label}</p>}
+            {label && terminal && <p className={`mono ${styles.label}`}>{label}</p>}
             <h2 id={headingId}>{title}</h2>
             {intro && <p className={styles.sectionIntro}>{intro}</p>}
           </div>

@@ -25,6 +25,13 @@ describe("admin session", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
   });
 
+  it("sends an unknown admin address to Projects once, instead of redirecting forever", async () => {
+    mockAdminApi();
+    renderApp("/admin/login");
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
+  });
+
   it("keeps the admin out of search engines", async () => {
     mockAdminApi();
     renderApp("/admin");

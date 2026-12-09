@@ -1,9 +1,10 @@
+import { TEMPLATES } from "../src/appearance/registry";
 import { apiContent, expect, expectNoHorizontalScroll, RESUME_URL, test } from "./fixtures";
 
 test("home renders the hero, the live API status and the API's content", async ({ page, guard }) => {
   const response = await page.goto("/");
   expect(response?.headers()["content-security-policy"]).toContain("default-src 'self'");
-  expect(response?.headers()["x-frame-options"]).toBe("DENY");
+  expect(response?.headers()["x-frame-options"]).toBe("SAMEORIGIN");
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByTestId("status-bar")).toContainText("api online");
@@ -87,3 +88,28 @@ test.describe("on a phone", () => {
     });
   }
 });
+
+// Phase 11: the admin's chosen look. Palettes are applied through a constructed stylesheet and
+// each template is a lazy chunk with self-hosted fonts; the guard fails on any CSP violation.
+for (const { id: template, suggestedPalette: palette } of TEMPLATES.filter((t) => t.id !== "console")) {
+  test(`the ${template} template in ${palette} renders under the CSP`, async ({ page }) => {
+    await page.goto(`/?preview=${template}.${palette}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.locator("html")).toHaveAttribute("data-template", template);
+    await expect(page.locator("html")).toHaveAttribute("data-palette", palette);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    expect(await page.evaluate(() => [...document.fonts].some((f) => f.status === "loaded"))).toBe(true);
+  });
+
+  test.describe(`${template} on a phone`, () => {
+    test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+    for (const path of ["/", "/work", "/pitch", "/contact"]) {
+      test(`${path} has no horizontal scroll`, async ({ page }) => {
+        await page.goto(`${path}?preview=${template}.${palette}`);
+        await expect(page.getByRole("heading", { level: 1 }).first()).toBeAttached();
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        await expectNoHorizontalScroll(page);
+      });
+    }
+  });
+}

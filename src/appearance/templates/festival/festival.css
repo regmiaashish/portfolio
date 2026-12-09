@@ -1,0 +1,27 @@
+/* Festival Poster (v1 · 2): giant condensed type on a full-bleed colour. Global so it restyles
+   the shared inner pages too; scoped to the template and fetched only when in use. */
+@import "@fontsource/anton/400.css";
+@import "@fontsource-variable/inter/wght.css";
+
+:root[data-template="festival"] {
+  --font-heading: "Anton", Impact, "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --heading-transform: uppercase;
+  --border-width: 2px;
+  --radius-input: 8px;
+  --radius-panel: 14px;
+  --radius-pill: 999px;
+  --shadow-panel: none;
+  --shadow-lift: 0 18px 40px -16px color-mix(in srgb, black 50%, transparent);
+  --container-max: 80rem;
+  --gutter: 2rem;
+  --leading-body: 1.5;
+}
+
+:root[data-template="festival"] body {
+  font-size: 1rem;
+}
+

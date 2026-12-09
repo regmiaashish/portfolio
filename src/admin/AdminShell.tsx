@@ -12,6 +12,7 @@ import { useLeaveGuard } from "./unsaved";
 
 const TABS = [
   { label: "Profile", to: "/admin/profile" },
+  { label: "Appearance", to: "/admin/appearance" },
   { label: "Résumé", to: "/admin/resume" },
   { label: "Projects", to: "/admin/projects" },
   { label: "Career", to: "/admin/career" },

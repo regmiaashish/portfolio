@@ -1,0 +1,34 @@
+/* Receipt (v2 · 10B): thermal-printer paper, condensed type, an LED board. */
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+@import "@fontsource/vt323/400.css";
+
+:root[data-template="receipt"] {
+  --font-heading: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-led: "VT323", ui-monospace, monospace;
+  --heading-weight: 900;
+  --heading-tracking: 0;
+  --heading-transform: uppercase;
+  --radius-input: 0;
+  --radius-panel: 0;
+  --radius-pill: 0;
+  --container-max: 1296px;
+  --gutter: clamp(1.125rem, 0.6rem + 2vw, 1.75rem);
+  /* Paper is a whitened page colour; what is printed on it is always near-black ink. */
+  --rc-paper: color-mix(in srgb, var(--c60, var(--color-bg)) 35%, #fff);
+  --rc-ink: #1a1a1a;
+  --rc-ink-muted: #555;
+}
+
+:root[data-template="receipt"] body {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Condensed headings everywhere, inner pages included. */
+:root[data-template="receipt"] :is(h1, h2, h3) {
+  font-stretch: 62%;
+}

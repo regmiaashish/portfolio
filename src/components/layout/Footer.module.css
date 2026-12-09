@@ -1,6 +1,6 @@
 .footer {
   margin-top: var(--space-9);
-  border-top: 1px solid var(--color-panel-border);
+  border-top: var(--border-width) solid var(--color-panel-border);
   background: color-mix(in srgb, var(--color-panel-header) 70%, transparent);
   color: var(--color-text-muted);
 }
@@ -66,6 +66,6 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-block: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--color-panel-border);
+  border-top: var(--border-width) solid var(--color-panel-border);
   color: var(--color-telemetry);
 }

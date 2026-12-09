@@ -12,7 +12,7 @@ import { build } from "esbuild";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-// profile.ts is TypeScript: transpile it with esbuild (installed with Vite) and import the result.
+// profile.ts is TypeScript: transpile it with esbuild (a dev dependency) and import the result.
 async function loadProfile() {
   const result = await build({
     entryPoints: [join(root, "src/data/profile.ts")],

@@ -1,0 +1,35 @@
+/* Terminal (v1 · 6): a shell session with a file-explorer sidebar. Fetched only when in use. */
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/vt323/400.css";
+
+:root[data-template="terminal"] {
+  --font-heading: "VT323", "IBM Plex Mono", ui-monospace, monospace;
+  --font-body: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --heading-transform: none;
+  --border-width: 1px;
+  --radius-input: 0;
+  --radius-panel: 4px;
+  --radius-pill: 0;
+  --shadow-panel: none;
+  --shadow-lift: 0 0 40px color-mix(in srgb, var(--on60) 10%, transparent);
+  --text-base: 1rem;
+  /* VT323 is small for its size: headings get a bump. */
+  --text-3xl: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);
+  --text-xl: clamp(1.625rem, 1.4rem + 1vw, 2rem);
+}
+
+/* CRT scanlines over everything (decorative, never catches the pointer). */
+:root[data-template="terminal"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
+}

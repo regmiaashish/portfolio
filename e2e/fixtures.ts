@@ -42,6 +42,7 @@ export const apiContent: SiteContent = {
       case_study: null,
     },
   ],
+  appearance: { template: "console", palette: "marigold" },
   updated_at: "2026-10-14T10:00:00Z",
 };
 

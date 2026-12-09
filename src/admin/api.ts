@@ -3,6 +3,7 @@
  * CSRF header the backend requires on mutating admin requests. A 401 triggers one silent
  * `POST /api/v1/auth/refresh`; if that fails too, listeners are told the session expired.
  */
+import type { Appearance } from "../appearance/registry";
 import {
   API_URL,
   ApiError,
@@ -127,6 +128,8 @@ export const adminApi = {
   content: () => adminRequest<AdminContent>("/api/v1/admin/content"),
   saveProfile: (profile: Profile) =>
     adminRequest<Profile>("/api/v1/admin/profile", { method: "PUT", body: profile }),
+  saveAppearance: (appearance: Appearance) =>
+    adminRequest<Appearance>("/api/v1/admin/appearance", { method: "PUT", body: appearance }),
 
   createProject: (input: ProjectInput) =>
     adminRequest<AdminProject>("/api/v1/admin/projects", { method: "POST", body: input }),

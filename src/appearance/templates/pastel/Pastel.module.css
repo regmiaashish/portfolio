@@ -1,0 +1,608 @@
+/* Pastel Desk (v2 · 9C): a softer, hand-made desktop. The 60% colour is the gridded desk, the
+   30% colour the windows, widgets, menu bar and dock, the 10% accent the close dots, the
+   primary button, the tape and the sticky note's tint. Wide screens: draggable windows;
+   narrow screens: everything stacked. */
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 34px;
+  padding: 0 16px;
+  background: var(--c30, var(--color-surface));
+  color: var(--on30, var(--color-text));
+  border-bottom: 2px solid var(--on60, var(--color-text));
+  font: 13px/1.5 var(--font-body);
+  --icfill: var(--c30, var(--color-surface));
+}
+
+.brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font: 700 15px/1 var(--font-pixel);
+  text-decoration: none;
+}
+
+.brand::before,
+.menuItem::before {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+
+.api {
+  white-space: nowrap;
+}
+
+.menuNav {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.menuNav ul {
+  display: flex;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+}
+
+.menuItem {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menuItem:hover,
+.menuItem[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.menuRight {
+  margin-left: auto;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-top: 2px solid var(--color-text);
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.footLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+.footLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text);
+}
+
+/* --- the desk ------------------------------------------------------------------------------ */
+
+.desk {
+  position: relative;
+  padding: 16px 10px 24px;
+  font: 14px/1.5 var(--font-body);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.desk p,
+.desk h2,
+.desk h3 {
+  max-width: none;
+  text-wrap: wrap;
+}
+
+/* --- windows ------------------------------------------------------------------------------ */
+
+.win {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: var(--c30, var(--color-surface));
+  color: var(--on30, var(--color-text));
+  border: 2px solid var(--on60, var(--color-text));
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--on60, var(--color-text));
+}
+
+.titleBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-bottom: 2px solid var(--on60, var(--color-text));
+  user-select: none;
+}
+
+.focus .titleBar {
+  background: color-mix(in srgb, var(--c10, var(--color-accent)) 22%, var(--c30, var(--color-surface)));
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  margin-left: 4px;
+  font: 700 14px/1 var(--font-pixel);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.close {
+  display: none;
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid var(--on60, var(--color-text));
+  border-radius: 50%;
+  background: var(--c10, var(--color-accent));
+  cursor: pointer;
+}
+
+.close::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 18px;
+  overflow: auto;
+}
+
+.hi {
+  margin: 0 0 12px;
+  font: 700 40px/1 var(--font-pixel);
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 2px solid var(--on60, var(--color-text));
+  border-radius: 10px;
+  background: var(--c30, var(--color-surface));
+  color: var(--on30, var(--color-text));
+  font: 700 14px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--on60, var(--color-text));
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--on60, var(--color-text));
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--on60, var(--color-text));
+}
+
+.pri {
+  background: var(--c10, var(--color-accent));
+  color: var(--on10, var(--color-accent-contrast));
+}
+
+/* Projects as cards. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.pcard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  height: 100%;
+  padding: 12px;
+  border: 2px solid var(--on60, var(--color-text));
+  border-radius: 10px;
+  background: var(--c30, var(--color-surface));
+  color: inherit;
+  text-decoration: none;
+  --icfill: var(--c60, var(--color-bg));
+  transition: transform 0.15s;
+}
+
+.pcard:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  background: color-mix(in srgb, var(--c60, var(--color-bg)) 30%, var(--c30, var(--color-surface)));
+}
+
+.pcard b {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.pcard span {
+  font-size: 12px;
+  color: var(--on30-muted, var(--color-text-muted));
+}
+
+/* about.txt */
+.skills > div {
+  margin-bottom: 18px;
+}
+
+.skills h3,
+.expHead {
+  font: 700 14px/1.3 var(--font-body);
+}
+
+.skills p {
+  margin: 2px 0 8px;
+  opacity: 0.75;
+  font-size: 0.92em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+
+.tags li {
+  padding: 1px 8px;
+  border: 2px solid var(--on60, var(--color-text));
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.career {
+  list-style: none;
+  padding: 0;
+}
+
+.career li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.career b {
+  display: block;
+}
+
+/* --- the polaroid, the sticky note and the widgets ----------------------------------------- */
+
+.polaroid {
+  position: relative;
+  width: 200px;
+  margin: 18px 0 24px 12px;
+  padding: 12px 12px 10px;
+  background: var(--c30, var(--color-surface));
+  color: var(--on30, var(--color-text));
+  border: 2px solid var(--on60, var(--color-text));
+  box-shadow: 5px 5px 0 var(--on60, var(--color-text));
+  transform: rotate(-4deg);
+}
+
+.polaroid figcaption {
+  margin: 8px 0 0;
+  font: 700 22px/1.2 var(--font-hand);
+  text-align: center;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  --portrait-dark: var(--on60, var(--color-text));
+  --portrait-light: var(--c30, var(--color-surface));
+}
+
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 62px;
+  width: 76px;
+  height: 24px;
+  background: color-mix(in srgb, var(--c10, var(--color-accent)) 55%, transparent);
+  transform: rotate(5deg);
+}
+
+.sticky {
+  width: 200px;
+  margin: 0 0 24px 16px;
+  padding: 14px 16px;
+  background: color-mix(in srgb, var(--c10, var(--color-accent)) 30%, var(--c30, var(--color-surface)));
+  color: var(--on30, var(--color-text));
+  border: 2px solid var(--on60, var(--color-text));
+  box-shadow: 4px 4px 0 var(--on60, var(--color-text));
+  font: 600 21px/1.15 var(--font-hand);
+  transform: rotate(2.5deg);
+}
+
+.sticky p {
+  margin: 0 0 10px;
+}
+
+.widget {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--c30, var(--color-surface));
+  color: var(--on30, var(--color-text));
+  border: 2px solid var(--on60, var(--color-text));
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--on60, var(--color-text));
+}
+
+.wt {
+  font: 700 12px/1.5 var(--font-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on30-muted, var(--color-text-muted));
+}
+
+.big {
+  margin: 6px 0;
+  font: 700 48px/1 var(--font-pixel);
+}
+
+.big small {
+  font-size: 16px;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 46px;
+  color: var(--on30, var(--color-text));
+}
+
+.bars i {
+  flex: 1;
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: currentColor;
+  transition: height 0.4s;
+}
+
+.bars i:last-child {
+  background: var(--c10, var(--color-accent));
+}
+
+.widget > p:last-child {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.widget > p.big {
+  margin: 6px 0;
+  font-size: 48px;
+}
+
+.hrs {
+  color: var(--on30, var(--color-text));
+}
+
+/* --- the dock ------------------------------------------------------------------------------ */
+
+.dock {
+  display: none;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--c30, var(--color-surface));
+  border: 2px solid var(--on60, var(--color-text));
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--on60, var(--color-text));
+}
+
+.ic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--on30, var(--color-text));
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  --icfill: var(--c30, var(--color-surface));
+  transition: transform 0.15s;
+}
+
+.ic:hover {
+  transform: translateY(-4px);
+}
+
+.lab {
+  padding: 1px 5px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .pcard,
+  .ic,
+  .bars i {
+    transition: none;
+  }
+
+  .btn:hover,
+  .pcard:hover,
+  .ic:hover {
+    transform: none;
+  }
+}
+
+/* --- the real desktop, on wide screens ----------------------------------------------------- */
+
+@media (min-width: 64rem) {
+  .desk {
+    height: max(44rem, calc(100vh - 36px));
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .win,
+  .polaroid,
+  .sticky,
+  .widget {
+    position: absolute;
+    margin: 0;
+  }
+
+  .win {
+    left: var(--x, var(--x0));
+    top: var(--y, var(--y0));
+  }
+
+  .win[data-closed] {
+    display: none;
+  }
+
+  .titleBar {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .close {
+    display: block;
+  }
+
+  /* The 9C layout at 1440px wide (x as a share of the desk); dragging sets --x / --y. */
+  .polaroid {
+    left: 44px;
+    top: 34px;
+    z-index: 2;
+  }
+
+  .sticky {
+    left: 52px;
+    top: 354px;
+    z-index: 2;
+  }
+
+  .win.hello {
+    --x0: 20.14%;
+    --y0: 26px;
+    width: 480px;
+    height: 340px;
+  }
+
+  .win.work {
+    --x0: 55.56%;
+    --y0: 26px;
+    width: min(580px, calc(100% - var(--x0) - 16px));
+    height: 360px;
+  }
+
+  .win.about {
+    --x0: 22.92%;
+    --y0: 84px;
+    width: 520px;
+    height: 420px;
+  }
+
+  .latency {
+    left: 20.14%;
+    top: 394px;
+    width: 290px;
+    z-index: 1;
+  }
+
+  .hours {
+    left: max(41.94%, calc(20.14% + 314px));
+    top: 414px;
+    width: 470px;
+    z-index: 1;
+  }
+
+  .dock {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    z-index: 60;
+    display: flex;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 40rem) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .menuRight {
+    display: none;
+  }
+
+  .menu {
+    gap: 12px;
+    padding: 0 10px;
+  }
+
+  .api {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+/* Calm & Fizzy (v1 · 1): serif headlines, soft round shapes, one accent pop. Global so it
+   restyles the shared inner pages too; scoped to the template and fetched only when in use. */
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+:root[data-template="calm"] {
+  --font-heading: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  --heading-weight: 500;
+  --heading-tracking: -0.02em;
+  --heading-transform: none;
+  --border-width: 1.5px;
+  --radius-input: 12px;
+  --radius-panel: 22px;
+  --radius-pill: 999px;
+  --shadow-panel: 0 18px 40px -28px color-mix(in srgb, var(--color-text) 45%, transparent);
+  --shadow-lift: 0 30px 56px -26px color-mix(in srgb, var(--color-text) 50%, transparent);
+  --container-max: 75rem;
+  --gutter: 1.75rem;
+  --leading-body: 1.6;
+}
+
+:root[data-template="calm"] body {
+  font-size: 1rem;
+}

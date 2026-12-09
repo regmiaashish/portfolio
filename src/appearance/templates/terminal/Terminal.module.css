@@ -1,0 +1,505 @@
+/* Terminal (v1 · 6). The 60% colour is the screen, the 30% colour the title bar and the
+   explorer, and the 10% accent only the prompt, the cursor and the run button. */
+
+.crt {
+  min-height: 100vh;
+  padding: 26px 20px 30px;
+  font: 400 1rem/1.55 var(--font-mono);
+}
+
+.win {
+  max-width: 1180px;
+  margin: 0 auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 80px color-mix(in srgb, var(--on60) 10%, transparent);
+}
+
+/* --- title bar ------------------------------------------------------------------------------ */
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 7px;
+  min-height: 41px;
+  padding: 0 14px;
+  background: var(--c30);
+  color: var(--on30);
+  font-size: 13px;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 7px;
+}
+
+.dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ln30);
+}
+
+.dots i:first-child {
+  background: var(--c10);
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  min-height: 41px;
+  margin-left: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.title:hover {
+  text-decoration: underline;
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 9px;
+  color: var(--on30-muted);
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+.navLink::before {
+  content: "~/";
+}
+
+.navLink:hover,
+.navLink[aria-current="page"] {
+  color: var(--on30);
+  text-decoration: underline;
+  text-decoration-color: var(--c10-on30);
+  text-underline-offset: 4px;
+}
+
+.barApi {
+  margin-left: 14px;
+  white-space: nowrap;
+}
+
+/* --- body: explorer + screen ---------------------------------------------------------------- */
+
+.body {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.tree {
+  background: var(--c30);
+  color: var(--on30);
+  padding: 16px 14px;
+  font-size: 13.5px;
+  border-right: 1px solid var(--ln30);
+  min-width: 0;
+}
+
+.tree ul {
+  list-style: none;
+  padding: 0;
+}
+
+.treeH {
+  margin: 0 0 8px;
+  padding: 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--on30-muted);
+}
+
+.treeH2 {
+  margin-top: 22px;
+}
+
+.tree li > a,
+.status li {
+  display: block;
+  padding: 3px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tree li > a:hover,
+.tree li > a[aria-current="page"] {
+  background: color-mix(in srgb, var(--on30) 12%, transparent);
+}
+
+.tree .in1 > a {
+  padding-left: calc(6px + 2ch);
+}
+
+.tree .in2 > a {
+  padding-left: calc(6px + 4ch);
+}
+
+.tree .acc {
+  color: var(--c10-on30);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+  color: var(--on30);
+}
+
+.bars i {
+  flex: 1;
+  min-height: 3px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: height 0.4s;
+}
+
+.scr {
+  min-width: 0;
+  padding: 22px 28px 30px;
+  text-shadow: 0 0 6px color-mix(in srgb, var(--on60) 35%, transparent);
+}
+
+/* --- the session ----------------------------------------------------------------------------- */
+
+.session {
+  font: 400 1rem/1.55 var(--font-mono);
+  color: var(--color-text);
+}
+
+.session p {
+  max-width: none;
+}
+
+.session a {
+  color: var(--color-link);
+}
+
+.p {
+  margin: 22px 0 4px;
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+.p b {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.u {
+  color: var(--color-link);
+}
+
+.uName {
+  color: var(--color-link);
+}
+
+.dimPrompt {
+  color: var(--color-text-muted);
+}
+
+.o {
+  margin: 0;
+}
+
+.dim {
+  color: var(--color-text-muted);
+}
+
+.hl {
+  color: var(--color-link);
+}
+
+.h1 {
+  margin: 6px 0 4px;
+  font: 400 clamp(56px, 8.5vw, 108px) / 0.9 "VT323", var(--font-mono);
+  letter-spacing: 0;
+  color: var(--color-text);
+}
+
+.ls {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: collapse;
+}
+
+.ls td {
+  padding: 5px 14px 5px 0;
+  vertical-align: top;
+}
+
+.ls tr {
+  position: relative;
+}
+
+.ls tr:hover td,
+.ls tr:focus-within td {
+  background: var(--c30);
+  color: var(--on30);
+}
+
+.ls tr:hover .rowLink,
+.ls tr:focus-within .rowLink {
+  color: var(--on30);
+}
+
+.perm {
+  white-space: nowrap;
+}
+
+.session .rowLink {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* The whole row is the link's hit area. */
+.rowLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rowLink:hover {
+  text-decoration: underline;
+}
+
+.agents {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ag {
+  padding: 6px 10px;
+  border: 1px dashed var(--color-border);
+}
+
+.ico {
+  margin-right: 6px;
+}
+
+.session .run {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--color-signal);
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.session .run:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  text-shadow: none;
+}
+
+/* --- the live prompt -------------------------------------------------------------------------- */
+
+.promptWrap {
+  margin-top: 22px;
+}
+
+.history .p {
+  margin-top: 0;
+}
+
+.history > div + div {
+  margin-top: 6px;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  position: relative;
+  margin-top: 6px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: 500 1rem var(--font-mono);
+  caret-color: var(--color-signal);
+}
+
+.input:focus-visible {
+  outline-offset: 4px;
+}
+
+/* The block cursor sits where the text starts, until something is typed. */
+.cur {
+  position: absolute;
+  left: 2ch;
+  color: var(--color-signal);
+  pointer-events: none;
+  animation: blink 1s steps(1) infinite;
+}
+
+.input:focus + .cur {
+  display: none;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* --- footer ------------------------------------------------------------------------------------ */
+
+.ft {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 10px;
+  max-width: 1180px;
+  margin: 18px auto 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.ftLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  list-style: none;
+  padding: 0;
+}
+
+.ftLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ftLinks a:hover {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+/* Explorer rows grow to a full touch target where the pointer is a finger. */
+@media (pointer: coarse) {
+  .tree li > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 860px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tree {
+    display: none;
+  }
+
+  .nav {
+    order: 5;
+    flex-basis: 100%;
+    margin-left: -9px;
+  }
+
+  .barApi {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .crt {
+    padding: 14px 10px 24px;
+  }
+
+  .scr {
+    padding: 14px 16px 24px;
+  }
+
+  .h1 {
+    font-size: 15vw;
+  }
+
+  /* ls -l folds into two lines per entry on a phone. */
+  .ls,
+  .ls tbody,
+  .ls tr {
+    display: block;
+  }
+
+  .ls tr {
+    padding: 4px 0;
+  }
+
+  .ls td {
+    display: inline;
+    padding: 0 1ch 0 0;
+  }
+
+  .ls .perm {
+    display: none;
+  }
+
+  .ls .slug {
+    display: block;
+  }
+
+  .barApi {
+    display: none;
+  }
+
+  .navLink {
+    padding: 0 5px;
+    font-size: 12px;
+  }
+
+  .nav {
+    margin-left: -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cur {
+    animation: none;
+  }
+
+  .bars i {
+    transition: none;
+  }
+}

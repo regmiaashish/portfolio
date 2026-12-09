@@ -1,0 +1,19 @@
+/* Bento (v1 · 5): every fact is a tile. Fetched only when Bento is in use. */
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+:root[data-template="bento"] {
+  --font-heading: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  --heading-weight: 700;
+  --heading-tracking: -0.04em;
+  --text-base: 1rem;
+  --leading-body: 1.5;
+  --border-width: 1px;
+  --radius-input: 14px;
+  --radius-panel: 26px;
+  --radius-pill: 99px;
+  --container-max: 77.5rem;
+  --gutter: 1.25rem;
+}

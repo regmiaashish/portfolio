@@ -1,0 +1,29 @@
+/* Pastel Desk (v2 · 9C): a softer, hand-made desktop. Fetched only when in use. */
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource-variable/pixelify-sans/wght.css";
+@import "@fontsource-variable/caveat/wght.css";
+
+:root[data-template="pastel"] {
+  --font-heading: "Pixelify Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --font-pixel: "Pixelify Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat Variable", "Comic Sans MS", cursive;
+  --heading-weight: 700;
+  --heading-tracking: 0;
+  --border-width: 2px;
+  --radius-input: 8px;
+  --radius-panel: 12px;
+  --radius-pill: 10px;
+  --shadow-panel: 5px 5px 0 var(--color-text);
+  --shadow-lift: 6px 6px 0 var(--color-text);
+  --color-border: var(--color-text);
+  --color-panel-border: var(--color-text);
+}
+
+:root[data-template="pastel"] body {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

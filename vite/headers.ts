@@ -54,12 +54,14 @@ export function contentSecurityPolicy({ apiOrigin, scriptHashes }: CspInput): st
     ["img-src", "'self'", "data:", "blob:", apiOrigin],
     ["font-src", "'self'"],
     ["connect-src", "'self'", apiOrigin],
-    // The résumé PDF (served by the API's media route) and the Turnstile widget.
-    ["frame-src", apiOrigin, TURNSTILE_ORIGIN],
+    // The résumé PDF (served by the API's media route), the Turnstile widget, and the site
+    // itself: the admin's Appearance tab shows live previews of each template.
+    ["frame-src", "'self'", apiOrigin, TURNSTILE_ORIGIN],
     ["object-src", "'none'"],
     ["base-uri", "'self'"],
     ["form-action", "'self'"],
-    ["frame-ancestors", "'none'"],
+    // Only this site may frame its pages (the admin's template previews); others can't.
+    ["frame-ancestors", "'self'"],
     ["upgrade-insecure-requests"],
   ];
   return directives.map((parts) => parts.join(" ")).join("; ");
@@ -80,7 +82,7 @@ export function headerRules(input: CspInput): HeaderRule[] {
         ["X-Content-Type-Options", "nosniff"],
         ["Referrer-Policy", "strict-origin-when-cross-origin"],
         ["Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"],
-        ["X-Frame-Options", "DENY"],
+        ["X-Frame-Options", "SAMEORIGIN"],
         ["Cross-Origin-Opener-Policy", "same-origin"],
         ["Strict-Transport-Security", "max-age=31536000"],
       ],

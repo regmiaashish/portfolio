@@ -31,6 +31,11 @@ export default defineConfig(({ command, mode }) => {
       seoPlugin(normaliseSiteUrl(env.VITE_SITE_URL), env.VITE_API_URL, { preconnect: !e2e }),
       headersPlugin(apiOrigin(env.VITE_API_URL)),
     ],
+    build: {
+      // The CSP allows fonts only from 'self', so tiny @fontsource subsets must stay files
+      // rather than being inlined as data: URLs.
+      assetsInlineLimit: (file: string) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
+    },
     test: {
       environment: "jsdom",
       setupFiles: ["./src/test/setup.ts"],

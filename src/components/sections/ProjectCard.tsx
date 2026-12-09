@@ -3,6 +3,7 @@ import { projectMediaTransition, projectTitleTransition } from "../../lib/viewTr
 import { TransitionLink } from "../motion/TransitionLink";
 import { ChipList } from "../ui/Chip";
 import styles from "./ProjectCard.module.css";
+import { useTerminalVoice } from "../../appearance/voice";
 
 interface ProjectCardProps {
   project: Project;
@@ -14,11 +15,12 @@ interface ProjectCardProps {
 
 /** A project as a window onto the system: path bar, optional screenshot, summary and stack. */
 export function ProjectCard({ project, headingLevel = 3, eager = false }: ProjectCardProps) {
+  const terminal = useTerminalVoice();
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className={styles.card}>
       <div className={`mono ${styles.bar}`}>
-        <span className={styles.path}>~/work/{project.slug}</span>
+        {terminal && <span className={styles.path}>~/work/{project.slug}</span>}
         <span className={styles.category}>{project.category}</span>
       </div>
       {!project.image && (

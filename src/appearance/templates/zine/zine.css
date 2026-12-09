@@ -1,0 +1,43 @@
+/* Zine (v2 · 10A): a photocopied backend zine. Fetched only when Zine is in use. */
+@import "@fontsource/archivo-black/400.css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/courier-prime/400.css";
+@import "@fontsource/courier-prime/700.css";
+@import "@fontsource/permanent-marker/400.css";
+
+:root[data-template="zine"] {
+  --font-heading: "Archivo Black", "Arial Black", ui-sans-serif, sans-serif;
+  --font-body: "Courier Prime", ui-monospace, "Courier New", monospace;
+  --font-mono: "Courier Prime", ui-monospace, "Courier New", monospace;
+  --font-hand: "Permanent Marker", "Comic Sans MS", cursive;
+  --font-deck: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --heading-weight: 400;
+  --heading-tracking: -0.02em;
+  --heading-transform: uppercase;
+  --border-width: 2px;
+  --radius-input: 0;
+  --radius-panel: 0;
+  --radius-pill: 0;
+  --container-max: 1296px;
+  --gutter: clamp(1.125rem, 0.6rem + 2vw, 1.75rem);
+  /* Paper is a whitened newsprint; text on it is always near-black ink, whatever the palette. */
+  --zine-paper: color-mix(in srgb, var(--c60, var(--color-bg)) 40%, #fff);
+  --zine-ink: #131313;
+}
+
+:root[data-template="zine"] body {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Photocopy grain over the whole page: a fixed noise layer, multiplied in (an SVG data URI). */
+:root[data-template="zine"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}

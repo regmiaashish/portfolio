@@ -2,11 +2,29 @@
  * Design tokens. Every colour pair used for text or UI is checked for WCAG AA
  * contrast by src/styles/contrast.test.ts. Change a value, run `npm test`.
  *
- * Palette: ink navy + Kathmandu marigold. Marigold is the single accent, used as a
- * fill (primary button, live indicator), never as small text on light surfaces.
+ * Palette: ink navy + Kathmandu marigold (the "marigold" palette of the Console template).
+ * Marigold is the single accent, used as a fill (primary button, live indicator), never as
+ * small text on light surfaces. The other palettes override every --color-* token inline on
+ * <html>, derived in src/appearance/paletteTokens.ts (and checked there for contrast).
+ *
+ * Template look-and-feel tokens (--border-width, --heading-*, --shadow-*, fonts) are
+ * overridden per template under :root[data-template="..."] in src/appearance/templates/.
  */
 
 :root {
+  /* The raw 60 · 30 · 10 palette (Phase 11). Other palettes set these from
+     src/appearance/paletteTokens.ts; these are the default "marigold" values. */
+  --c60: #f4f6f8;
+  --c30: #0f1e33;
+  --c10: #e8a317;
+  --on60: #0f1e33;
+  --on30: #f4f6f8;
+  --on10: #0f1e33;
+  --on30-muted: #afb5bd;
+  --c30-text: #0f1e33;
+  --c10-on30: #e8a317;
+  --ln30: #414e5e;
+
   color-scheme: light;
 
   /* Colour: light theme */
@@ -39,6 +57,12 @@
   --color-glow-signal: rgb(46 91 255 / 0.1);
   --shadow-panel: 0 1px 2px rgb(15 30 51 / 0.06), 0 10px 28px -16px rgb(15 30 51 / 0.22);
   --shadow-lift: 0 2px 4px rgb(15 30 51 / 0.08), 0 22px 44px -20px rgb(15 30 51 / 0.32);
+
+  /* Template look: borders, headings, the hard offset shadow some templates use */
+  --border-width: 1px;
+  --heading-weight: 700;
+  --heading-tracking: -0.015em;
+  --heading-transform: none;
 
   /* Typography */
   --font-heading: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
@@ -89,70 +113,4 @@
   /* Console grid */
   --grid-size: 32px;
   --status-bar-height: 2.25rem;
-}
-
-/* Dark theme: follows the system unless the visitor picked light explicitly... */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --color-bg: #0b1524;
-    --color-surface: #13213a;
-    --color-surface-sunken: #0e1a2e;
-    --color-text: #e8edf3;
-    --color-text-muted: #a3b1c4;
-    --color-border: #2a3b58;
-    --color-border-strong: #5b6e8c;
-    --color-accent: #f2b53a;
-    --color-accent-contrast: #0b1524;
-    --color-accent-hover: #f6c45e;
-    --color-focus: #f2b53a;
-    --color-live: #f2b53a;
-    --color-link: #8fa8ff;
-    --color-signal: #8fa8ff;
-    --color-ok: #3cc48e;
-    --color-ok-text: #3cc48e;
-    --color-err: #f07a7a;
-    --color-err-text: #f07a7a;
-    --color-panel: #101c31;
-    --color-panel-header: #0d182a;
-    --color-panel-border: #24344f;
-    --color-telemetry: #a3b1c4;
-    --color-grid: rgb(143 168 255 / 0.065);
-    --color-glow: rgb(242 181 58 / 0.12);
-    --color-glow-signal: rgb(143 168 255 / 0.12);
-    --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 40px -20px rgb(0 0 0 / 0.7);
-    --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 26px 56px -24px rgb(0 0 0 / 0.85);
-  }
-}
-
-/* ...or picked dark explicitly. Keep in sync with the block above. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: #0b1524;
-  --color-surface: #13213a;
-  --color-surface-sunken: #0e1a2e;
-  --color-text: #e8edf3;
-  --color-text-muted: #a3b1c4;
-  --color-border: #2a3b58;
-  --color-border-strong: #5b6e8c;
-  --color-accent: #f2b53a;
-  --color-accent-contrast: #0b1524;
-  --color-accent-hover: #f6c45e;
-  --color-focus: #f2b53a;
-  --color-live: #f2b53a;
-  --color-link: #8fa8ff;
-  --color-signal: #8fa8ff;
-  --color-ok: #3cc48e;
-  --color-ok-text: #3cc48e;
-  --color-err: #f07a7a;
-  --color-err-text: #f07a7a;
-  --color-panel: #101c31;
-  --color-panel-header: #0d182a;
-  --color-panel-border: #24344f;
-  --color-telemetry: #a3b1c4;
-  --color-grid: rgb(143 168 255 / 0.065);
-  --color-glow: rgb(242 181 58 / 0.12);
-  --color-glow-signal: rgb(143 168 255 / 0.12);
-  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 40px -20px rgb(0 0 0 / 0.7);
-  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 26px 56px -24px rgb(0 0 0 / 0.85);
 }

@@ -2,16 +2,11 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { ThemeProvider } from "../../app/ThemeProvider";
 import { jsonResponse, mockApi } from "../../test/fetch";
 import { ContactForm } from "./ContactForm";
 
 function renderForm() {
-  return render(
-    <ThemeProvider>
-      <ContactForm />
-    </ThemeProvider>,
-  );
+  return render(<ContactForm />);
 }
 
 async function fillValid(user: ReturnType<typeof userEvent.setup>) {

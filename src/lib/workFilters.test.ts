@@ -15,7 +15,7 @@ describe("stackOptions", () => {
   it("counts each technology once per project, most used first", () => {
     const options = stackOptions(projects);
 
-    expect(options[0]).toEqual({ name: "Python", count: 4 });
+    expect(options[0]).toEqual({ name: "Python", count: 10 });
     expect(options.find((option) => option.name === "Django")).toEqual({ name: "Django", count: 1 });
     const counts = options.map((option) => option.count);
     expect(counts).toEqual([...counts].sort((a, b) => b - a));
@@ -30,7 +30,7 @@ describe("filterProjects", () => {
   it("keeps projects using any of the selected technologies", () => {
     const names = filterProjects(projects, ["Django", "Twilio"]).map((project) => project.slug);
 
-    expect(names).toEqual(["fagoon-upgrade", "alliance", "cricket-management-system"]);
+    expect(names).toEqual(["ai-calling-platform", "fagoon-upgrade", "alliance", "cricket-management-system"]);
   });
 
   it("returns nothing for an unknown technology", () => {
@@ -58,8 +58,8 @@ describe("URL helpers", () => {
 describe("workStats", () => {
   it("derives every number from the content", () => {
     expect(workStats(projects)).toEqual({
-      projects: 5,
-      caseStudies: 0,
+      projects: 10,
+      caseStudies: 7,
       openSource: 2,
       technologies: stackOptions(projects).length,
     });
@@ -70,13 +70,13 @@ describe("neighbours", () => {
   it("returns the previous and next project", () => {
     const pair = neighbours(projects, "jarvis");
 
-    expect(pair?.previous.slug).toBe("alliance");
+    expect(pair?.previous.slug).toBe("cricket-academy-ai-assistant");
     expect(pair?.next.slug).toBe("cricket-management-system");
   });
 
   it("wraps around at both ends", () => {
-    expect(neighbours(projects, "fagoon-upgrade")?.previous.slug).toBe("cricket-management-system");
-    expect(neighbours(projects, "cricket-management-system")?.next.slug).toBe("fagoon-upgrade");
+    expect(neighbours(projects, "cod2connect")?.previous.slug).toBe("cricket-management-system");
+    expect(neighbours(projects, "cricket-management-system")?.next.slug).toBe("cod2connect");
   });
 
   it("returns null for an unknown slug or a single project", () => {

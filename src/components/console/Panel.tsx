@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from "react";
 
+import { plainTitle, useTerminalVoice } from "../../appearance/voice";
 import styles from "./Console.module.css";
 
 interface PanelProps {
@@ -35,10 +36,12 @@ export function Panel({
   flush,
   ...rest
 }: PanelProps) {
+  const terminal = useTerminalVoice();
+  const label = !terminal && typeof title === "string" ? plainTitle(title) : title;
   return (
     <Tag className={[styles.panel, className].filter(Boolean).join(" ")} {...rest}>
       <div className={styles.panelHeader}>
-        <span className={`mono ${styles.panelTitle}`}>{title}</span>
+        <span className={`${terminal ? "mono " : ""}${styles.panelTitle}`}>{label}</span>
         {status && <span className={styles.panelStatus}>{status}</span>}
         {actions && <span className={styles.panelActions}>{actions}</span>}
       </div>

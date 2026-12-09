@@ -36,7 +36,7 @@ describe("case study page", () => {
   });
 
   it("says the source is not public for company projects", () => {
-    renderWork("/work/gains-garage");
+    renderWork("/work/adrenaline");
 
     expect(screen.getByRole("complementary", { name: "Project details" })).toHaveTextContent(
       "not public",
@@ -65,16 +65,16 @@ describe("case study page", () => {
   });
 
   it("links to the previous and next project, wrapping at the ends", () => {
-    renderWork("/work/fagoon-upgrade");
+    renderWork("/work/cod2connect");
 
     const pager = screen.getByRole("navigation", { name: "More projects" });
     expect(within(pager).getByRole("link", { name: /previous.*Cricket management system/ })).toHaveAttribute(
       "href",
       "/work/cricket-management-system",
     );
-    expect(within(pager).getByRole("link", { name: /next.*Gains Garage backend/ })).toHaveAttribute(
+    expect(within(pager).getByRole("link", { name: /next.*CallingAgent\.AI/ })).toHaveAttribute(
       "href",
-      "/work/gains-garage",
+      "/work/ai-calling-platform",
     );
   });
 

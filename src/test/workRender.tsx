@@ -2,7 +2,6 @@ import { render } from "@testing-library/react";
 import { type Location, MemoryRouter, useLocation } from "react-router";
 
 import { AppRoutes } from "../app/AppRoutes";
-import { ThemeProvider } from "../app/ThemeProvider";
 import { contentSnapshot } from "../data/snapshot";
 import { ContentContext } from "../hooks/useContent";
 import type { SiteContent } from "../lib/cmsContracts";
@@ -18,14 +17,12 @@ export function renderWork(url: string, content: SiteContent = contentSnapshot) 
     return null;
   }
   const result = render(
-    <ThemeProvider>
-      <ContentContext.Provider value={{ content, source: "api", settled: true }}>
-        <MemoryRouter initialEntries={[url]}>
-          <AppRoutes />
-          <LocationProbe />
-        </MemoryRouter>
-      </ContentContext.Provider>
-    </ThemeProvider>,
+    <ContentContext.Provider value={{ content, source: "api", settled: true }}>
+      <MemoryRouter initialEntries={[url]}>
+        <AppRoutes />
+        <LocationProbe />
+      </MemoryRouter>
+    </ContentContext.Provider>,
   );
   return { ...result, location: () => current.location };
 }

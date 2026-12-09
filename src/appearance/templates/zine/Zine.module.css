@@ -1,0 +1,722 @@
+/* Zine (v2 · 10A), after the design's `.B1`. Newsprint 60%, ink 30% (the cut-out word, kickers,
+   the dark button, the weather bar), the 10% accent only as marker ink: the note, the
+   underline, the stamp, the newest latency bar. Paper (the polaroid) always carries near-black ink. */
+
+/* --- masthead and footer (every page) ---------------------------------------------- */
+
+.mast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding-block: 8px 0;
+  border-bottom: 5px solid var(--color-text);
+  font: 700 13px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mast > span,
+.mastName {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.mastName {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mastName:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 4px;
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.navLink:hover,
+.navLink[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 2px;
+}
+
+.ft {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 16px 0 86px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.ftLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ftLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ftLinks a:hover {
+  text-decoration: underline;
+}
+
+/* --- front page ---------------------------------------------------------------------- */
+
+.root {
+  font: 17px/1.55 var(--font-body);
+}
+
+.root p {
+  max-width: none;
+}
+
+.title {
+  font: 400 clamp(56px, 11.2vw, 164px) / 0.84 var(--font-heading);
+  letter-spacing: -0.045em;
+  margin: 22px 0 0;
+  text-transform: uppercase;
+  text-wrap: initial;
+}
+
+.cut {
+  display: inline-block;
+  background: var(--c30, var(--color-text));
+  color: var(--on30, var(--color-bg));
+  padding: 0 0.1em 0.02em;
+  transform: rotate(-1.6deg);
+  margin-left: -0.06em;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 48px;
+  margin-top: 34px;
+  align-items: start;
+}
+
+.deck {
+  font: 800 31px/1.12 var(--font-deck);
+  font-stretch: 88%;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.cols {
+  column-count: 2;
+  column-gap: 28px;
+  column-rule: 1px solid var(--color-text);
+  font-size: 16px;
+}
+
+.cols p {
+  margin: 0 0 10px;
+}
+
+.cols p:first-child::first-letter {
+  float: left;
+  font: 400 64px/0.8 var(--font-heading);
+  padding: 6px 8px 0 0;
+}
+
+.btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 3px solid var(--color-text);
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: 8px 18px;
+  font: 700 15px var(--font-mono);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btnInk {
+  background: var(--c30, var(--color-text));
+  color: var(--on30, var(--color-bg));
+}
+
+.btn:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-text);
+}
+
+/* The taped polaroid. */
+.photo {
+  position: relative;
+  margin: 0;
+  background: var(--zine-paper);
+  color: var(--zine-ink);
+  padding: 12px 12px 14px;
+  transform: rotate(2.2deg);
+  box-shadow:
+    0 2px 0 rgb(0 0 0 / 15%),
+    0 18px 30px -20px rgb(0 0 0 / 50%);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  --portrait-dark: var(--on60, var(--color-text));
+  --portrait-light: var(--c60, var(--color-bg));
+}
+
+.photo figcaption {
+  font: 700 13px var(--font-mono);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.tape {
+  position: absolute;
+  width: 120px;
+  height: 32px;
+  background: color-mix(in srgb, var(--color-text) 14%, transparent);
+  top: -16px;
+  left: 30%;
+  transform: rotate(-7deg);
+  backdrop-filter: blur(1px);
+}
+
+.note {
+  position: absolute;
+  left: -118px;
+  bottom: 56px;
+  font: 24px/1 var(--font-hand);
+  color: var(--color-signal);
+  transform: rotate(-8deg);
+  white-space: nowrap;
+}
+
+/* The front page: projects as stories. */
+.news {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 5px solid var(--color-text);
+  margin-top: 64px;
+}
+
+.art {
+  position: relative;
+  grid-column: span 2;
+  padding: 20px 22px 24px;
+  border-right: 1px solid var(--color-text);
+  border-bottom: 1px solid var(--color-text);
+  min-width: 0;
+}
+
+.art:nth-child(2),
+.art:nth-child(5) {
+  border-right: 0;
+}
+
+.lead {
+  grid-column: span 4;
+}
+
+.no {
+  font: 400 110px/0.8 var(--font-heading);
+  letter-spacing: -0.045em;
+  float: left;
+  margin: 0 18px 0 0;
+}
+
+.n {
+  font: 700 14px var(--font-mono);
+  margin-right: 8px;
+}
+
+.kick {
+  font: 700 12px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--c30, var(--color-text));
+  color: var(--on30, var(--color-bg));
+  display: inline-block;
+  padding: 2px 7px;
+}
+
+.art h3 {
+  font: 400 30px/0.98 var(--font-heading);
+  text-transform: uppercase;
+  margin: 10px 0;
+  letter-spacing: -0.02em;
+}
+
+.lead h3 {
+  font-size: 54px;
+}
+
+.art p {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.art .st {
+  font-size: 13px;
+  margin-top: 12px;
+  text-transform: uppercase;
+  border-top: 1px dashed var(--color-text);
+  padding-top: 8px;
+  clear: left;
+}
+
+.lead .st {
+  clear: none;
+}
+
+.stretch {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.art:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 7px;
+  text-underline-offset: 2px;
+}
+
+/* Weather box and the classified ad. */
+.pair {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 36px;
+  margin-top: 56px;
+  align-items: start;
+}
+
+.wx {
+  border: 3px solid var(--color-text);
+}
+
+.wxBar {
+  background: var(--c30, var(--color-text));
+  color: var(--on30, var(--color-bg));
+  font: 400 18px/1.55 var(--font-heading);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.wx dl {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px dashed var(--color-text);
+}
+
+.row dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 60px;
+  margin: 12px;
+}
+
+.bars i {
+  flex: 1;
+  min-height: 2px;
+  background: currentColor;
+  transition: height 0.4s;
+}
+
+.bars i:last-child {
+  background: var(--color-accent);
+}
+
+.classified {
+  border: 4px double var(--color-text);
+  padding: 20px 22px;
+}
+
+.classified h2 {
+  font: 400 46px/1 var(--font-heading);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.classified > p {
+  margin: 17px 0;
+}
+
+/* Printed form lines (the real form is one click away). */
+.blank,
+.blankBlock {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 10px;
+}
+
+.blankBlock {
+  display: block;
+}
+
+.blankLabel {
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.blankBlock .blankLabel {
+  display: block;
+  font-size: 13px;
+}
+
+.blankLine {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  border-bottom: 2px solid var(--color-text);
+  padding: 4px 2px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.blankBlock:last-child .blankLine {
+  min-height: 7.5em;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  flex: 1;
+  border: 2px solid var(--color-text);
+  padding: 5px 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  min-width: 0;
+  --icfill: var(--color-bg);
+}
+
+.prog {
+  display: block;
+  height: 10px;
+  background: var(--color-border);
+  margin: 12px 0;
+}
+
+/* Toolbox in three columns. */
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 5px solid var(--color-text);
+  margin-top: 56px;
+}
+
+.three > div {
+  padding: 18px 22px;
+  border-right: 1px solid var(--color-text);
+}
+
+.three > div:last-of-type {
+  border-right: 0;
+}
+
+.three h3 {
+  font: 400 24px/1.2 var(--font-heading);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+}
+
+.three p {
+  margin: 0 0 17px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tags li {
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.tags li:not(:last-child)::after {
+  content: " /";
+}
+
+/* Previously: the career. */
+.prev {
+  margin-top: 46px;
+  border-top: 5px solid var(--color-text);
+  padding-top: 16px;
+}
+
+.prev h2 {
+  font: 400 46px/1.2 var(--font-heading);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.career {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.career li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-text);
+}
+
+.career [data-part="when"] {
+  font-size: 14px;
+  padding-top: 4px;
+}
+
+.career b {
+  display: block;
+  font: 400 22px/1.1 var(--font-heading);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.career [data-part="company"] {
+  display: block;
+  font-size: 15.5px;
+}
+
+/* The coupon. */
+.coupon {
+  position: relative;
+  border: 3px dashed var(--color-text);
+  padding: 28px;
+  margin: 56px 0 30px;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 30px;
+}
+
+.sc {
+  position: absolute;
+  top: -17px;
+  left: 24px;
+  background: var(--color-bg);
+  font-size: 26px;
+  padding: 0 6px;
+  line-height: 1;
+}
+
+.coupon h2 {
+  font: 400 58px/0.9 var(--font-heading);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.coupon h2 + p {
+  margin: 16px 0 0;
+}
+
+.plain {
+  color: inherit;
+  text-decoration: none;
+}
+
+.plain:hover {
+  text-decoration: underline;
+}
+
+.inlineSocials {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inlineSocials li:not(:last-child)::after {
+  content: "·";
+  padding: 0 8px;
+}
+
+.inlineSocials a {
+  color: inherit;
+}
+
+.stamp {
+  display: inline-block;
+  border: 3px solid var(--color-signal);
+  color: var(--color-signal);
+  font: 400 15px var(--font-heading);
+  padding: 5px 10px;
+  transform: rotate(-7deg);
+  text-transform: uppercase;
+  margin-top: 18px;
+}
+
+.coupon .btn {
+  margin-top: 14px;
+}
+
+/* --- small screens ------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .hero,
+  .pair,
+  .coupon,
+  .three {
+    grid-template-columns: 1fr;
+  }
+
+  .photo {
+    max-width: 340px;
+    margin: 10px auto 30px;
+  }
+
+  .note {
+    left: auto;
+    right: 8px;
+    bottom: -30px;
+  }
+
+  .cols {
+    column-count: 1;
+  }
+
+  .news {
+    grid-template-columns: 1fr;
+  }
+
+  .art,
+  .lead {
+    grid-column: auto;
+    border-right: 0;
+  }
+
+  .three > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-text);
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 12.4vw;
+  }
+
+  .deck {
+    font-size: 24px;
+  }
+
+  .no {
+    font-size: 80px;
+  }
+
+  .lead h3 {
+    font-size: 38px;
+  }
+
+  .classified h2,
+  .prev h2 {
+    font-size: 38px;
+  }
+
+  .coupon {
+    padding: 22px 18px;
+  }
+
+  .coupon h2 {
+    font-size: 44px;
+  }
+
+  .steps {
+    flex-direction: column;
+  }
+
+  .art h3,
+  .coupon h2,
+  .title {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars i {
+    transition: none;
+  }
+}

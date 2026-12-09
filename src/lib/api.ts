@@ -102,10 +102,12 @@ export interface RequestOptions {
   headers?: Record<string, string>;
   /** Send cookies cross-origin. Only the admin (auth) endpoints need this. */
   withCredentials?: boolean;
+  /** The browser HTTP cache mode; "no-cache" revalidates a cached copy (ETag) first. */
+  cache?: RequestCache;
 }
 
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { method = "GET", body, signal, headers = {}, withCredentials = false } = options;
+  const { method = "GET", body, signal, headers = {}, withCredentials = false, cache } = options;
   const hasBody = body !== undefined;
 
   let response: Response;
@@ -113,6 +115,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     response = await fetch(`${API_URL}${path.startsWith("/") ? path : `/${path}`}`, {
       method,
       signal,
+      ...(cache ? { cache } : {}),
       credentials: withCredentials ? "include" : "omit",
       headers: {
         Accept: "application/json",

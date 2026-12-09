@@ -1,0 +1,37 @@
+/* Blueprint (v1 · 7): an engineering drawing. Fetched only when Blueprint is in use. */
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+
+:root[data-template="blueprint"] {
+  --font-heading: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --heading-weight: 700;
+  --heading-tracking: -0.03em;
+  --heading-transform: none;
+  --border-width: 1.5px;
+  --radius-input: 0;
+  --radius-panel: 0;
+  --radius-pill: 0;
+  --shadow-panel: none;
+  --shadow-lift: 3px 3px 0 var(--color-accent);
+  --text-base: 0.9375rem;
+  --bp-ln: color-mix(in srgb, var(--on60) 17%, transparent);
+}
+
+/* Drawing paper: a 100px grid over a faint 20px grid, on every page. */
+:root[data-template="blueprint"] body {
+  background-image:
+    linear-gradient(var(--bp-ln) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-ln) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--on60) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--on60) 6%, transparent) 1px, transparent 1px);
+  background-size:
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+}

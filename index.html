@@ -4,19 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Title, description, canonical, Open Graph and JSON-LD are injected from the profile by vite/seo.ts. -->
-    <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1524" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f6f8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script>
-      // Apply a saved theme before first paint so there is no flash of the wrong colours.
-      // Keep the storage key in sync with THEME_STORAGE_KEY in src/hooks/useTheme.ts.
+      // Paint a returning visitor's last palette (background and text) before the app loads,
+      // so a dark palette never flashes light. Written by src/appearance/AppearanceProvider.tsx
+      // (PAINT_STORAGE_KEY); the admin always uses the original look, so it is skipped there.
       try {
-        var saved = localStorage.getItem("theme");
-        if (saved === "light" || saved === "dark") {
-          document.documentElement.setAttribute("data-theme", saved);
+        var paint = JSON.parse(localStorage.getItem("appearance-paint") || "null");
+        var hex = /^#[0-9a-f]{6}$/i;
+        if (paint && hex.test(paint.bg) && hex.test(paint.fg) && location.pathname.indexOf("/admin") !== 0) {
+          document.documentElement.style.setProperty("--color-bg", paint.bg);
+          document.documentElement.style.setProperty("--color-text", paint.fg);
         }
       } catch (e) {}
     </script>

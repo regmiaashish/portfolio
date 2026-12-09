@@ -1,5 +1,6 @@
 /**
- * Every colour pair the UI relies on must meet WCAG AA, in both themes.
+ * Every colour pair the UI relies on must meet WCAG AA, in the original (marigold) tokens.
+ * The other palettes are derived and checked in src/appearance/paletteTokens.test.ts.
  * Text: 4.5:1. Non-text UI (borders of controls, focus ring, status dots): 3:1.
  */
 import { readFileSync } from "node:fs";
@@ -17,11 +18,7 @@ function tokensIn(block: string): Record<string, string> {
   return tokens;
 }
 
-const light = tokensIn(css.slice(0, css.indexOf("@media (prefers-color-scheme: dark)")));
-const dark = tokensIn(css.slice(css.indexOf(':root[data-theme="dark"]')));
-const systemDark = tokensIn(
-  css.slice(css.indexOf("@media (prefers-color-scheme: dark)"), css.indexOf(':root[data-theme="dark"]')),
-);
+const light = tokensIn(css);
 
 function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -77,10 +74,7 @@ const UI_PAIRS: [string, string][] = [
   ["color-ok", "color-panel"],
 ];
 
-describe.each([
-  ["light", light],
-  ["dark (explicit)", dark],
-])("%s theme", (_name, tokens) => {
+describe.each([["marigold", light]])("%s palette", (_name, tokens) => {
   it.each(TEXT_PAIRS)("%s on %s is at least 4.5:1", (fg, bg) => {
     expect(contrast(tokens[fg], tokens[bg])).toBeGreaterThanOrEqual(4.5);
   });
@@ -88,9 +82,4 @@ describe.each([
   it.each(UI_PAIRS)("%s on %s is at least 3:1", (fg, bg) => {
     expect(contrast(tokens[fg], tokens[bg])).toBeGreaterThanOrEqual(3);
   });
-});
-
-it("system dark and explicit dark use identical tokens", () => {
-  expect(systemDark).toEqual(dark);
-  expect(Object.keys(dark).sort()).toEqual(Object.keys(light).sort());
 });

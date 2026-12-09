@@ -4,7 +4,7 @@
   z-index: 10;
   background: color-mix(in srgb, var(--color-bg) 82%, transparent);
   backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--color-panel-border);
+  border-bottom: var(--border-width) solid var(--color-panel-border);
   /* Stays still while the page underneath changes (see base.css). */
   view-transition-name: site-header;
 }
@@ -122,7 +122,7 @@
     position: absolute;
     inset: var(--header-height) 0 auto 0;
     background: var(--color-bg);
-    border-bottom: 1px solid var(--color-panel-border);
+    border-bottom: var(--border-width) solid var(--color-panel-border);
     box-shadow: var(--shadow-panel);
     padding: var(--space-2) var(--gutter) var(--space-4);
   }

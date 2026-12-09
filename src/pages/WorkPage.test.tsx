@@ -22,20 +22,25 @@ describe("/work filters", () => {
     const toggles = within(filterGroup()).getAllByRole("button", { pressed: false });
     expect(toggles).toHaveLength(COLLAPSED_COUNT);
     // jsdom drops spaces inside visually hidden spans; real browsers read "Python, 4 projects".
-    expect(toggle("Python")).toHaveAccessibleName(/^Python,\s*4\s*projects$/);
-    expect(screen.getByRole("status")).toHaveTextContent("showing all 5 projects");
+    expect(toggle("Python")).toHaveAccessibleName(/^Python,\s*10\s*projects$/);
+    expect(screen.getByRole("status")).toHaveTextContent("showing all 10 projects");
   });
 
   it("filters by a technology and records it in the URL", async () => {
     const user = userEvent.setup();
     const { location } = renderWork("/work");
 
-    await user.click(toggle("Django"));
+    await user.click(toggle("asyncpg"));
 
-    expect(toggle("Django")).toHaveAttribute("aria-pressed", "true");
-    expect(projectLinks()).toEqual(["Cricket management system"]);
-    expect(screen.getByRole("status")).toHaveTextContent("showing 1 of 5 projects");
-    expect(location()?.search).toBe("?stack=Django");
+    expect(toggle("asyncpg")).toHaveAttribute("aria-pressed", "true");
+    expect(projectLinks()).toEqual([
+      "Connect",
+      "Essential RMS",
+      "AI home-design backend",
+      "Cricket academy site + AI assistant",
+    ]);
+    expect(screen.getByRole("status")).toHaveTextContent("showing 4 of 10 projects");
+    expect(location()?.search).toBe("?stack=asyncpg");
   });
 
   it("restores a shared filtered view from the URL (any of the technologies)", () => {
@@ -44,8 +49,9 @@ describe("/work filters", () => {
     expect(toggle("Twilio")).toHaveAttribute("aria-pressed", "true");
     expect(toggle("Django")).toHaveAttribute("aria-pressed", "true");
     expect(projectLinks()).toEqual([
+      "CallingAgent.AI",
       "Fagoon Upgrade",
-      "Alliance backend",
+      "Real-estate AI calling backend",
       "Cricket management system",
     ]);
   });
@@ -56,19 +62,19 @@ describe("/work filters", () => {
 
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
 
-    expect(projectLinks()).toHaveLength(5);
+    expect(projectLinks()).toHaveLength(projects.length);
     expect(location()?.search).toBe("");
     expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument();
   });
 
   it("toggling a technology off removes it from the URL", async () => {
     const user = userEvent.setup();
-    const { location } = renderWork("/work?stack=Django&stack=Stripe");
+    const { location } = renderWork("/work?stack=Redis&stack=Stripe");
 
-    await user.click(toggle("Django"));
+    await user.click(toggle("Redis"));
 
     expect(location()?.search).toBe("?stack=Stripe");
-    expect(toggle("Django")).toHaveAttribute("aria-pressed", "false");
+    expect(toggle("Redis")).toHaveAttribute("aria-pressed", "false");
   });
 
   it("shows an empty state for a filter nothing matches", async () => {
@@ -81,7 +87,7 @@ describe("/work filters", () => {
     const [, panelClear] = screen.getAllByRole("button", { name: "Clear filters" });
     await user.click(panelClear);
 
-    expect(projectLinks()).toHaveLength(5);
+    expect(projectLinks()).toHaveLength(projects.length);
   });
 });
 
@@ -115,8 +121,8 @@ describe("/work header readouts", () => {
 
     const readouts = document.querySelector('dl[aria-label="Work at a glance"]');
     const text = readouts?.textContent ?? "";
-    expect(text).toContain("projects5");
-    expect(text).toContain("case studies0");
+    expect(text).toContain("projects10");
+    expect(text).toContain("case studies7");
     expect(text).toContain("open source2");
     expect(text).toContain(`technologies${stackOptions(projects).length}`);
   });

@@ -1,0 +1,23 @@
+/* System 1-bit (v2 · 9A): a monochrome classic desktop. Fetched only when in use. */
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/silkscreen/400.css";
+@import "@fontsource/silkscreen/700.css";
+
+:root[data-template="system"] {
+  --font-heading: "Silkscreen", ui-monospace, Menlo, Consolas, monospace;
+  --font-body: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-pixel: "Silkscreen", ui-monospace, Menlo, Consolas, monospace;
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --border-width: 1.5px;
+  --radius-input: 0;
+  --radius-panel: 0;
+  --radius-pill: 7px;
+  --shadow-panel: 2px 2px 0 var(--color-text);
+  --shadow-lift: 3px 3px 0 var(--color-text);
+  --color-border: var(--color-text);
+  --color-panel-border: var(--color-text);
+}

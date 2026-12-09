@@ -1,0 +1,5 @@
+/* Shown for at most FIRST_VISIT_WAIT_MS on a first visit, or while a template chunk loads. */
+.waiting {
+  min-height: 100vh;
+  background: var(--color-bg);
+}

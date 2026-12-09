@@ -218,6 +218,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/appearance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Update Appearance
+         * @description Switch the public site's template and palette. Visitors get it with their next
+         *     GET /content (cached for at most a minute).
+         */
+        put: operations["update_appearance_api_v1_admin_appearance_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/projects": {
         parameters: {
             query?: never;
@@ -702,6 +723,7 @@ export interface components {
             career: components["schemas"]["AdminCareerOut"][];
             /** Skills */
             skills: components["schemas"]["AdminSkillGroupOut"][];
+            appearance: components["schemas"]["AppearanceOut"];
             /** Updated At */
             updated_at: string | null;
         };
@@ -761,6 +783,34 @@ export interface components {
             skills: string[];
             /** Position */
             position: number;
+        };
+        /** AppearanceInput */
+        AppearanceInput: {
+            /**
+             * Template
+             * @enum {string}
+             */
+            template: "console" | "calm" | "festival" | "launch" | "swiss" | "bento" | "terminal" | "blueprint" | "editorial" | "desktop" | "brutal" | "system" | "workstation" | "pastel" | "zine" | "receipt" | "blocks";
+            /**
+             * Palette
+             * @enum {string}
+             */
+            palette: "marigold" | "onebit" | "putty" | "lavender" | "newsprint" | "receipt" | "tomato" | "mellow" | "cobalt" | "midnight" | "graphite" | "phosphor" | "blueprint" | "terracotta";
+        };
+        /** AppearanceOut */
+        AppearanceOut: {
+            /**
+             * Template
+             * @default console
+             * @enum {string}
+             */
+            template: "console" | "calm" | "festival" | "launch" | "swiss" | "bento" | "terminal" | "blueprint" | "editorial" | "desktop" | "brutal" | "system" | "workstation" | "pastel" | "zine" | "receipt" | "blocks";
+            /**
+             * Palette
+             * @default marigold
+             * @enum {string}
+             */
+            palette: "marigold" | "onebit" | "putty" | "lavender" | "newsprint" | "receipt" | "tomato" | "mellow" | "cobalt" | "midnight" | "graphite" | "phosphor" | "blueprint" | "terracotta";
         };
         /** CareerInput */
         CareerInput: {
@@ -844,6 +894,7 @@ export interface components {
             career: components["schemas"]["CareerOut"][];
             /** Skills */
             skills: components["schemas"]["SkillGroupOut"][];
+            appearance: components["schemas"]["AppearanceOut"];
             /**
              * Updated At
              * Format: date-time
@@ -1948,6 +1999,71 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProfileOut"];
+                };
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not a superuser, or CSRF check failed */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    update_appearance_api_v1_admin_appearance_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description CSRF protection: must be "portfolio-admin". */
+                "X-Requested-With"?: string | null;
+            };
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppearanceInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppearanceOut"];
                 };
             };
             /** @description Not signed in */
