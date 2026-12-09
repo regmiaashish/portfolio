@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 
+import consoleStyles from "../components/console/Console.module.css";
 import { Panel } from "../components/console/Panel";
 import { Readout, ReadoutList } from "../components/console/Readout";
 import { StatusLight } from "../components/console/StatusLight";
@@ -24,14 +25,10 @@ const SECTIONS = [
   { id: "result", label: "result", heading: "Result" },
 ] as const;
 
-function fileName(url: string): string {
-  return url.split("/").pop()?.split("?")[0] || "screenshot";
-}
-
 function ProjectMedia({ project }: { project: Project }) {
   if (project.image) {
     return (
-      <Panel title={`media/${fileName(project.image.url)}`} flush className={styles.frame}>
+      <figure className={`${consoleStyles.panel} ${styles.frame}`}>
         <img
           className={styles.image}
           style={projectMediaTransition(project.slug)}
@@ -42,7 +39,7 @@ function ProjectMedia({ project }: { project: Project }) {
           sizes="(min-width: 72rem) 68rem, 100vw"
           decoding="async"
         />
-      </Panel>
+      </figure>
     );
   }
   // No screenshot yet: the same decorative cover as the project card, at hero scale.

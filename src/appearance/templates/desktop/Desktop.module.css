@@ -555,4 +555,27 @@
     gap: 12px;
     padding: 0 10px;
   }
+
+  /* Wider cells so file names like "about.txt" don't break mid-word. */
+  .icons {
+    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  }
+
+  /* Phones: the menu wraps onto a second row instead of hiding links off the edge. */
+  .menu {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 2px;
+    padding-block: 6px;
+  }
+
+  .menuNav {
+    flex-basis: 100%;
+    overflow: visible;
+  }
+
+  .menuNav ul {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
 }

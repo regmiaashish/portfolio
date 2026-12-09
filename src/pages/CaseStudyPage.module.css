@@ -65,6 +65,8 @@
 .frame {
   display: inline-block;
   max-width: 100%;
+  margin: 0;
+  overflow: hidden;
 }
 
 /* Never upscale past the file's real size (that blurs it); shrink to fit narrow screens. */

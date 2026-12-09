@@ -35,6 +35,15 @@ describe("case study page", () => {
     expect(within(meta).getByRole("list", { name: "Jarvis voice assistant stack" })).toBeInTheDocument();
   });
 
+  it("shows the screenshot without its storage path", () => {
+    renderWork("/work/cod2connect");
+
+    const project = contentSnapshot.projects.find((p) => p.slug === "cod2connect");
+    expect(screen.getByRole("img", { name: project?.image?.alt })).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/media\//);
+    expect(document.body).not.toHaveTextContent(/\.webp/);
+  });
+
   it("says the source is not public for company projects", () => {
     renderWork("/work/adrenaline");
 

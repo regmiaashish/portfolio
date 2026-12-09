@@ -119,6 +119,13 @@
   text-wrap: initial;
 }
 
+/* Phones: scale with the screen so the longest word ("BACKENDS") always fits. */
+@media (max-width: 40rem) {
+  .title {
+    font-size: 18.5vw;
+  }
+}
+
 .sticker {
   position: absolute;
   right: 5%;
