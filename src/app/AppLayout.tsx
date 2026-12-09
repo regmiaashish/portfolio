@@ -1,28 +1,35 @@
 import { Outlet } from "react-router";
 
-import { Footer } from "../components/layout/Footer";
-import { Header } from "../components/layout/Header";
-import { StatusBar } from "../components/layout/StatusBar";
+import { AppearanceProvider } from "../appearance/AppearanceProvider";
+import { useTemplate } from "../appearance/templateModule";
 import styles from "./App.module.css";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { ScrollManager } from "./ScrollManager";
 
-export function AppLayout() {
+function TemplateLayout() {
+  const { Shell } = useTemplate();
   return (
     <div className={styles.shell}>
-      <div className="console-backdrop" aria-hidden="true" />
       <a href="#main" className={styles.skipLink}>
         Skip to content
       </a>
-      <Header />
-      <StatusBar />
-      <main id="main" tabIndex={-1} className={styles.main}>
-        <ErrorBoundary>
-          <Outlet />
-        </ErrorBoundary>
-      </main>
-      <Footer />
+      <Shell>
+        <main id="main" tabIndex={-1} className={styles.main}>
+          <ErrorBoundary>
+            <Outlet />
+          </ErrorBoundary>
+        </main>
+      </Shell>
       <ScrollManager />
     </div>
+  );
+}
+
+/** Every public page: the admin's chosen template wraps the routed page. */
+export function AppLayout() {
+  return (
+    <AppearanceProvider>
+      <TemplateLayout />
+    </AppearanceProvider>
   );
 }

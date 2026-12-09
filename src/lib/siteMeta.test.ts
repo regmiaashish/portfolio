@@ -22,7 +22,7 @@ describe("site metadata", () => {
       "@context": "https://schema.org",
       "@type": "Person",
       name: "Aashish Regmi",
-      jobTitle: "Backend & AI engineer",
+      jobTitle: "Backend-focused full-stack developer",
       url: `${SITE}/`,
       email: "mailto:regmiaashish660@gmail.com",
       sameAs: profile.socials.map((social) => social.href),
@@ -41,8 +41,8 @@ describe("vite SEO plugin tags", () => {
     tag(tags, (t) => t.attrs?.[key] === value)?.attrs?.content;
 
   it("injects title, description and canonical", () => {
-    expect(tag(tags, (t) => t.tag === "title")?.children).toBe("Aashish Regmi, Backend & AI engineer");
-    expect(attr("name", "description")).toMatch(/^Aashish Regmi, Backend & AI engineer in Kathmandu/);
+    expect(tag(tags, (t) => t.tag === "title")?.children).toBe("Aashish Regmi, Backend-focused full-stack developer");
+    expect(attr("name", "description")).toMatch(/^Aashish Regmi, Backend-focused full-stack developer in Kathmandu/);
     expect(tag(tags, (t) => t.attrs?.rel === "canonical")?.attrs?.href).toBe(`${SITE}/`);
   });
 

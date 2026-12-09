@@ -17,6 +17,7 @@ import { MessageDetailPage } from "./pages/MessageDetailPage";
 import { MessagesPage } from "./pages/MessagesPage";
 import { PitchDetailPage } from "./pages/PitchDetailPage";
 import { PitchHistoryPage } from "./pages/PitchHistoryPage";
+import { AppearancePage } from "./pages/AppearancePage";
 import { ProfileEditor } from "./pages/ProfileEditor";
 import { ProjectFormPage } from "./pages/ProjectForm";
 import { ProjectsPage } from "./pages/ProjectsPage";
@@ -34,6 +35,7 @@ function AdminRoutes() {
   return useRoutes([
     { index: true, element: <Navigate to="projects" replace /> },
     { path: "profile", element: <ProfileEditor /> },
+    { path: "appearance", element: <AppearancePage /> },
     { path: "resume", element: <ResumeAdminPage /> },
     { path: "projects", element: <ProjectsPage /> },
     { path: "projects/new", element: <ProjectFormPage /> },
@@ -48,7 +50,7 @@ function AdminRoutes() {
     { path: "messages/:id", element: <MessageDetailPage /> },
     { path: "pitches", element: <PitchHistoryPage /> },
     { path: "pitches/:id", element: <PitchDetailPage /> },
-    { path: "*", element: <Navigate to="projects" replace /> },
+    { path: "*", element: <Navigate to="/admin/projects" replace /> },
   ]);
 }
 

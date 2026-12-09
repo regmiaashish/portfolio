@@ -1,0 +1,22 @@
+/* Product Launch (v1 · 3): a clean SaaS landing page. Fetched only when Launch is in use. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+:root[data-template="launch"] {
+  --font-heading: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --heading-weight: 700;
+  --heading-tracking: -0.04em;
+  --text-base: 1rem;
+  --leading-body: 1.55;
+  --border-width: 1px;
+  --radius-input: 10px;
+  --radius-panel: 16px;
+  --radius-pill: 99px;
+  --shadow-panel: 0 1px 0 var(--color-border);
+  --shadow-lift: 0 40px 100px -40px color-mix(in srgb, var(--c30) 80%, transparent);
+  --container-max: 72.5rem;
+  --gutter: 1.5rem;
+}

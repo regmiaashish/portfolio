@@ -18,9 +18,9 @@ describe("usePageMeta", () => {
   it("sets the home page title, description, canonical and Open Graph tags", () => {
     renderApp("/");
 
-    expect(document.title).toBe("Aashish Regmi, Backend & AI engineer");
+    expect(document.title).toBe("Aashish Regmi, Backend-focused full-stack developer");
     expect(head.description()).toBe(
-      "Aashish Regmi, Backend & AI engineer in Kathmandu, Nepal. I build backends that stay up and AI that ships.",
+      "Aashish Regmi, Backend-focused full-stack developer in Kathmandu, Nepal. I build backends that stay up and AI that ships.",
     );
     expect(head.canonical()).toBe(`${SITE_URL}/`);
     expect(head.og("url")).toBe(`${SITE_URL}/`);

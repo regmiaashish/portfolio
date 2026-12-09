@@ -1,0 +1,30 @@
+/* Desktop OS (v1 · 9): a playful retro desktop. Fetched only when in use. */
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+@import "@fontsource-variable/pixelify-sans/wght.css";
+
+:root[data-template="desktop"] {
+  --font-heading: "Pixelify Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --heading-weight: 700;
+  --heading-tracking: 0;
+  --border-width: 2px;
+  --radius-input: 8px;
+  --radius-panel: 10px;
+  --radius-pill: 8px;
+  --shadow-panel: 6px 6px 0 var(--color-text);
+  --shadow-lift: 7px 7px 0 var(--color-text);
+  --color-border: var(--color-text);
+  --color-panel-border: var(--color-text);
+}
+
+:root[data-template="desktop"] body {
+  background-image: radial-gradient(
+    circle at 30% 30%,
+    color-mix(in srgb, var(--color-bg) 70%, #fff) 0%,
+    var(--color-bg) 55%,
+    color-mix(in srgb, var(--color-bg) 85%, #000) 100%
+  );
+  background-attachment: fixed;
+}

@@ -28,14 +28,21 @@ describe("bundled content snapshot", () => {
         demo_url: project.demo_url,
         case_study: project.case_study,
         image: image
-          ? { key: "portfolio/snapshot", alt: image.alt, width: image.width, height: image.height }
+          ? {
+              key: "portfolio/snapshot",
+              alt: image.alt,
+              width: image.width,
+              height: image.height,
+            }
           : null,
         published: true,
       };
       expect(validateProject(input), project.slug).toEqual({});
     }
-    for (const entry of contentSnapshot.career) expect(validateCareer(entry)).toEqual({});
-    for (const group of contentSnapshot.skills) expect(validateSkillGroup(group)).toEqual({});
+    for (const entry of contentSnapshot.career)
+      expect(validateCareer(entry)).toEqual({});
+    for (const group of contentSnapshot.skills)
+      expect(validateSkillGroup(group)).toEqual({});
   });
 
   it("uses unique slugs and ids", () => {

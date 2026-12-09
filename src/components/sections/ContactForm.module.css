@@ -51,7 +51,7 @@
   gap: var(--space-3);
   padding: var(--space-5);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-left: 3px solid var(--color-ok);
   border-radius: var(--radius-panel);
 }

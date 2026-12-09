@@ -63,9 +63,31 @@ npm run gen:brand      # regenerate public/og-image.png + icons from src/data/pr
 - **Admin forms** register their dirty state with `useUnsavedChanges(dirty)`
   (`src/admin/unsaved.ts`): in-app links (`GuardedLink`), logout, reload/close and the browser
   Back button all ask before discarding changes.
+- **Appearance (Phase 11): the admin picks a template and a palette** (Admin → Appearance,
+  `PUT /api/v1/admin/appearance`; delivered in `GET /api/v1/content`). Everything lives in
+  `src/appearance/`: `registry.ts` (ids, palettes, template info; ids must match the backend's
+  `TemplateName`/`PaletteName`), `paletteTokens.ts` (every `--color-*` token derived from a
+  60·30·10 palette, contrast-checked in `paletteTokens.test.ts`; "marigold" keeps `tokens.css`),
+  `AppearanceProvider.tsx` (decides the look once per page load, see `resolveAppearance.ts`;
+  applies tokens via a constructed stylesheet, which the CSP allows; `?preview=template.palette`
+  for the admin's preview link) and `templates/<name>/` (a `Shell` and a `Home` per template, plus a
+  global skin `<name>.css` scoped to `:root[data-template="<name>"]` that overrides fonts, borders,
+  radii and shadows for the shared inner pages). Console is in the main bundle; every other
+  template is a lazy chunk (`modules.ts`) with self-hosted `@fontsource` fonts. To add a template:
+  registry entry + backend Literal, a folder under `templates/`, a loader in `modules.ts`, a case in
+  `appearance.test.tsx` and in the e2e loop. Shared bits for templates live in `templates/shared/`.
+  Templates use only tokens: `--color-*` plus the raw palette `--c60 --c30 --c10 --on60 --on30
+  --on10 --on30-muted --c30-text --c10-on30 --ln30` (tokens.css holds the marigold values). The 17
+  templates mirror the design options in `~/Desktop/frontend_UI options` (v1 page `?t=1..10`, v2
+  page `?t=1..6`); desktop-style ones share `templates/shared/useWindows.ts` (drag, raise, close),
+  `PixelIcon.tsx` and `Portrait.tsx`. Only Console and Terminal (`terminal: true`) speak like a
+  terminal: shared components read `useTerminalVoice()` (`src/appearance/voice.ts`) and drop
+  `$ cd ~/work`-style text elsewhere; `Panel` titles map to plain names via `plainTitle()` (add new
+  panel titles there). There is no visitor light/dark toggle any more.
 - **Styling is CSS Modules plus tokens only.** No hard-coded colours: add a token to
-  `src/styles/tokens.css` (light, system-dark and explicit-dark blocks) and, if it is used for
-  text or UI, a pair in `src/styles/contrast.test.ts`.
+  `src/styles/tokens.css` and, if it is used for text or UI, a pair in
+  `src/styles/contrast.test.ts`, then derive it in `src/appearance/paletteTokens.ts` (with a
+  pair in `paletteTokens.test.ts`) so every palette sets it.
 - **Primitives**: UI primitives in `components/ui`, layout primitives in `components/layout`;
   `components/sections` compose them; `pages/` compose sections.
 - Keep components and hooks in separate files (React Fast Refresh lint rule).

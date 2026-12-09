@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { Theme } from "./useTheme";
 
 interface TurnstileOptions {
   sitekey: string;
-  theme: Theme;
+  theme: "light" | "dark";
   callback: (token: string) => void;
   "expired-callback": () => void;
   "error-callback": () => void;
@@ -52,7 +51,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
  * Without a site key it is a no-op (`enabled: false`), which is how local development and
  * tests run.
  */
-export function useTurnstile(siteKey: string | undefined, theme: Theme) {
+export function useTurnstile(siteKey: string | undefined, theme: "light" | "dark") {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const [token, setToken] = useState<string | null>(null);

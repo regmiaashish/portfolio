@@ -1,0 +1,26 @@
+/* Blocks (v2 · 10C): neo-brutal. Global so it restyles the shared inner pages too; every
+   rule is scoped to the template, and the file is only fetched when Blocks is in use. */
+@import "@fontsource/archivo-black/400.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+
+:root[data-template="blocks"] {
+  --font-heading: "Archivo Black", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --border-width: 3px;
+  --heading-weight: 400;
+  --heading-tracking: -0.02em;
+  --heading-transform: uppercase;
+  --radius-input: 0;
+  --radius-panel: 0;
+  --radius-pill: 0;
+  --shadow-panel: 6px 6px 0 var(--color-text);
+  --shadow-lift: 8px 8px 0 var(--color-text);
+  --color-border: var(--color-text);
+  --color-panel-border: var(--color-text);
+  /* The design's 1280px frame with 28px sides. */
+  --container-max: 80rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 1.75rem);
+}

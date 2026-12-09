@@ -4,6 +4,7 @@ import { contentSnapshot } from "../data/snapshot";
 import { ContentContext, isSiteContent } from "../hooks/useContent";
 import { afterPaint } from "../lib/afterPaint";
 import { request } from "../lib/api";
+import { mustRevalidateContent } from "../lib/contentRevalidate";
 import type { SiteContent } from "../lib/cmsContracts";
 
 /** Last good API content, per visitor, so repeat visits start from it (no visible swap). */
@@ -47,7 +48,11 @@ export function ContentProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     const controller = new AbortController();
     const cancel = afterPaint(() => {
-      request<unknown>("/api/v1/content", { signal: controller.signal })
+      request<unknown>("/api/v1/content", {
+        signal: controller.signal,
+        // Right after the admin saved a change, skip this browser's 60 s HTTP cache.
+        ...(mustRevalidateContent() ? { cache: "no-cache" as const } : {}),
+      })
         .then((data) => {
           if (isSiteContent(data)) {
             setContent(data);

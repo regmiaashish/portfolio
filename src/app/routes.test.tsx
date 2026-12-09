@@ -26,7 +26,7 @@ describe("routes", () => {
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
     expect(screen.getByRole("complementary", { name: "Live system status" })).toBeInTheDocument();
-    expect(document.title).toBe("Aashish Regmi, Backend & AI engineer");
+    expect(document.title).toBe("Aashish Regmi, Backend-focused full-stack developer");
   });
 
   it("features the first three projects on the home page and links to all work", () => {

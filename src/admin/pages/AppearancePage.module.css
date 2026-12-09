@@ -1,0 +1,271 @@
+/* The Appearance tab. Previews are live, scaled-down copies of the public site; the swatch
+   bar paints with the chosen palette (--s60 etc., set from the registry). Everything else
+   uses the admin's own tokens. */
+
+.form {
+  max-width: 78rem;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 48rem;
+  margin-bottom: var(--space-5);
+  padding-left: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.steps b {
+  color: var(--color-text);
+}
+
+/* --- 1. colours ----------------------------------------------------------------------- */
+
+.paletteRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.selectLabel {
+  display: grid;
+  gap: var(--space-2);
+  flex: 1 1 22rem;
+  max-width: 34rem;
+  font-weight: 600;
+}
+
+.select {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  font-size: 1rem;
+}
+
+.bar {
+  display: flex;
+  height: 2.5rem;
+  margin-top: var(--space-3);
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.bar span {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.bar span:nth-child(1) {
+  flex: 6;
+  background: var(--s60);
+  color: var(--son60);
+}
+
+.bar span:nth-child(2) {
+  flex: 3;
+  background: var(--s30);
+  color: var(--son30);
+}
+
+.bar span:nth-child(3) {
+  flex: 1.4;
+  background: var(--s10);
+  color: var(--son10);
+}
+
+/* --- 2. templates ------------------------------------------------------------------- */
+
+.group + .group {
+  margin-top: var(--space-6);
+}
+
+.groupTitle {
+  margin-bottom: var(--space-3);
+  font-size: 1.125rem;
+}
+
+.groupTitle span {
+  font: 400 0.8125rem var(--font-mono);
+  color: var(--color-text-muted);
+  margin-left: var(--space-2);
+}
+
+
+.templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  overflow: hidden;
+  transition:
+    border-color var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.card:hover {
+  border-color: var(--color-border-strong);
+}
+
+.card:has(.radio:checked) {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 2px var(--color-text);
+}
+
+.card:has(.radio:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.card[data-disabled] {
+  opacity: 0.6;
+}
+
+.cardLabel {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  cursor: pointer;
+}
+
+.card[data-disabled] .cardLabel {
+  cursor: not-allowed;
+}
+
+/* The live preview: a 1440×900 page scaled to the card's width. */
+.preview {
+  position: relative;
+  aspect-ratio: 1440 / 900;
+  overflow: hidden;
+  background: var(--color-surface-sunken);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  /* The card is the control: clicks select the template, the frame is just a picture. */
+  pointer-events: none;
+}
+
+.previewLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4) 0;
+}
+
+.radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-text);
+}
+
+.cardName {
+  flex: 1;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.code {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: 600 0.75rem var(--font-mono);
+}
+
+.chips {
+  display: flex;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+}
+
+.chips:empty {
+  display: none;
+}
+
+.chipLive,
+.chipPicked {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.chipLive {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.chipPicked {
+  border: 1px solid var(--color-text);
+}
+
+.blurb {
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.openLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  margin: 0 var(--space-4) var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* --- 3. save -------------------------------------------------------------------------- */
+
+/* Stays in view while scrolling through the previews. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: var(--space-3);
+  background: var(--color-bg);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.summary {
+  flex: 1 1 100%;
+  font-size: var(--text-sm);
+}
+
+.summary span {
+  color: var(--color-text-muted);
+}

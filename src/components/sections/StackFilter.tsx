@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import type { StackOption } from "../../lib/workFilters";
 import styles from "./StackFilter.module.css";
+import { useTerminalVoice } from "../../appearance/voice";
 
 /** How many technologies show before "Show all": keeps phones from scrolling past a wall of chips. */
 export const COLLAPSED_COUNT = 8;
@@ -15,6 +16,7 @@ interface StackFilterProps {
 
 /** Toggle buttons for filtering projects by technology (aria-pressed, 44px targets). */
 export function StackFilter({ options, selected, onToggle, onClear }: StackFilterProps) {
+  const terminal = useTerminalVoice();
   const [expanded, setExpanded] = useState(false);
   const collapsible = options.length > COLLAPSED_COUNT;
   // The most-used technologies, plus anything already selected so an active filter never hides.
@@ -27,7 +29,8 @@ export function StackFilter({ options, selected, onToggle, onClear }: StackFilte
     <div className={styles.filter} role="group" aria-labelledby="stack-filter-label">
       <div className={styles.head}>
         <p id="stack-filter-label" className={`mono ${styles.label}`}>
-          filter --stack <span className="visually-hidden">(show projects using any of)</span>
+          {terminal ? "filter --stack" : "Filter by technology"}{" "}
+          <span className="visually-hidden">(show projects using any of)</span>
         </p>
         {selected.length > 0 && (
           <button type="button" className={styles.clear} onClick={onClear}>

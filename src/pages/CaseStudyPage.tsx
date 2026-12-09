@@ -15,6 +15,7 @@ import { projectMediaTransition, projectTitleTransition } from "../lib/viewTrans
 import { neighbours } from "../lib/workFilters";
 import styles from "./CaseStudyPage.module.css";
 import { NotFoundPage } from "./NotFoundPage";
+import { useTerminalVoice } from "../appearance/voice";
 
 const SECTIONS = [
   { id: "problem", label: "problem", heading: "The problem" },
@@ -138,6 +139,7 @@ function CaseStudy({ project }: { project: Project }) {
 }
 
 export function CaseStudyPage() {
+  const terminal = useTerminalVoice();
   const { slug } = useParams();
   const { content } = useContent();
   const project = findProject(content, slug);
@@ -157,9 +159,11 @@ export function CaseStudyPage() {
 
         <div className={styles.header}>
           <div>
-            <p className={`mono ${styles.path}`} aria-hidden="true">
-              $ cat ~/work/{project.slug}/README.md
-            </p>
+            {terminal && (
+              <p className={`mono ${styles.path}`} aria-hidden="true">
+                $ cat ~/work/{project.slug}/README.md
+              </p>
+            )}
             <h1 className={styles.title} style={projectTitleTransition(project.slug)}>
               {project.name}
             </h1>

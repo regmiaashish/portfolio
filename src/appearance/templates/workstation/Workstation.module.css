@@ -1,0 +1,643 @@
+/* Workstation (v2 · 9B). The 60% colour is the desk, the 30% colour the title bars and the
+   taskbar, the 10% accent the close boxes, the primary button and the plotted latency.
+   Wide screens: a real desktop (drag windows by their title bar, click to bring to front,
+   close and reopen from the icons). Narrow screens: the same windows, stacked. */
+
+/* Room for the fixed taskbar. */
+.page {
+  padding-bottom: 40px;
+}
+
+/* --- footer: a quiet line below the desk, then the fixed taskbar ---------------------------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4) calc(40px + var(--space-3));
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font: 13px/1.5 var(--font-body);
+}
+
+.footLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+.footLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text);
+}
+
+.taskbar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 6px;
+  background: var(--c30, var(--color-text));
+  color: var(--on30, var(--color-bg));
+  font: 13.5px/1.5 var(--font-body);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 25%, transparent);
+}
+
+.start,
+.task {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    inset 1px 1px 0 color-mix(in srgb, #fff 20%, transparent),
+    inset -1px -1px 0 rgb(0 0 0 / 45%);
+}
+
+/* 30px buttons inside a 44px hit area (the bar is 40px; the rest reaches up). */
+.start::before,
+.task::before {
+  content: "";
+  position: absolute;
+  inset: -9px 0 -5px;
+}
+
+.start {
+  font-weight: 700;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  --icfill: transparent;
+}
+
+.tasks {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.tasks ul {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  padding: 10px 0 5px;
+  margin: -10px 0 -5px;
+}
+
+.task {
+  color: inherit;
+  background: color-mix(in srgb, var(--on30, var(--color-bg)) 10%, var(--c30, var(--color-text)));
+}
+
+.task[aria-current="page"] {
+  font-weight: 600;
+  box-shadow:
+    inset 1px 1px 0 rgb(0 0 0 / 45%),
+    inset -1px -1px 0 color-mix(in srgb, #fff 20%, transparent);
+}
+
+.tray {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  font: 12px var(--font-mono);
+  white-space: nowrap;
+  box-shadow:
+    inset 1px 1px 0 rgb(0 0 0 / 45%),
+    inset -1px -1px 0 color-mix(in srgb, #fff 20%, transparent);
+}
+
+/* --- the desk ------------------------------------------------------------------------------ */
+
+.desk {
+  position: relative;
+  padding: 14px 10px var(--space-6);
+  font: 13.5px/1.5 var(--font-body);
+  background: radial-gradient(
+    ellipse at 40% 30%,
+    color-mix(in srgb, var(--c60, var(--color-bg)) 88%, #fff),
+    var(--c60, var(--color-bg)) 70%
+  );
+  /* The design mixes the desk colour with white (c60 55% / 60% / 28%). Mixing with the
+     surface token instead gives the same result on light palettes (surface = c60 50% white)
+     and keeps dark palettes dark, so the text colour stays readable on every one. */
+  --frame: color-mix(in srgb, var(--color-bg) 10%, var(--color-surface));
+  --raised: color-mix(in srgb, var(--color-bg) 20%, var(--color-surface));
+  --panel: oklch(from var(--color-surface) min(calc(l + 0.08), 0.97) c h);
+  --hi: color-mix(in srgb, #fff 75%, transparent);
+  --lo: color-mix(in srgb, #000 38%, transparent);
+}
+
+.desk p,
+.desk h2,
+.desk h3,
+.desk h4 {
+  max-width: none;
+  text-wrap: wrap;
+}
+
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  width: 96px;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  --icfill: #fff;
+}
+
+.iconLabel {
+  padding: 1px 5px;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.icon:hover .iconLabel,
+.icon:focus-visible .iconLabel {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* --- windows ------------------------------------------------------------------------------ */
+
+.win {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-bottom: 16px;
+  padding: 3px;
+  background: var(--frame);
+  color: var(--color-text);
+  border: 1px solid var(--lo);
+  box-shadow:
+    inset 1px 1px 0 var(--hi),
+    inset -1px -1px 0 var(--lo),
+    5px 7px 0 rgb(0 0 0 / 13%);
+}
+
+.titleBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 3px 0 8px;
+  background: color-mix(in srgb, var(--c30, var(--color-text)) 45%, var(--c60, var(--color-bg)));
+  color: var(--on30, var(--color-bg));
+  --icfill: transparent;
+  user-select: none;
+}
+
+.focus .titleBar {
+  background: var(--c30, var(--color-text));
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font: 600 13.5px/1.2 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.close {
+  display: none;
+  position: relative;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font: 700 13px/1 var(--font-body);
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--hi),
+    inset -1px -1px 0 var(--lo);
+}
+
+/* A small close box inside a 44px hit area. */
+.close::before {
+  content: "";
+  position: absolute;
+  inset: -12px -11px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+  overflow: auto;
+}
+
+.mono {
+  font: 12px var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+/* Tabs. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.tabs button {
+  position: relative;
+  top: 1px;
+  padding: 5px 14px;
+  border: 1px solid var(--lo);
+  border-bottom: 0;
+  background: var(--raised);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 32px tabs inside a 44px hit area (reaching up into the window frame). */
+.tabs button::before {
+  content: "";
+  position: absolute;
+  inset: -12px 0 0;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--panel);
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+
+.panel {
+  padding: 16px;
+  border: 1px solid var(--lo);
+  background: var(--panel);
+  overflow: auto;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--lo);
+  --portrait-dark: var(--c30, var(--color-text));
+  --portrait-light: var(--c60, var(--color-bg));
+}
+
+.name {
+  font: 700 24px/1.1 var(--font-heading);
+}
+
+.role {
+  margin: 4px 0 10px;
+  color: var(--color-text-muted);
+}
+
+.you {
+  display: grid;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0 16px;
+  background: var(--raised);
+  color: var(--color-text);
+  border: 1px solid var(--lo);
+  text-decoration: none;
+  box-shadow:
+    inset 1px 1px 0 var(--hi),
+    inset -1px -1px 0 var(--lo);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.btn:active {
+  box-shadow: inset 1px 1px 0 var(--lo);
+}
+
+.btnPrimary {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 600;
+}
+
+/* Explorer. */
+.split {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 8px;
+}
+
+.files,
+.detail {
+  border: 1px solid var(--lo);
+  background: var(--panel);
+  box-shadow: inset 1px 1px 0 var(--lo);
+  overflow: auto;
+}
+
+.files {
+  list-style: none;
+  padding: 0;
+}
+
+.files button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  --icfill: #fff;
+}
+
+.files button svg {
+  flex: none;
+}
+
+.files button[aria-pressed="true"] {
+  background: var(--c30, var(--color-text));
+  color: var(--on30, var(--color-bg));
+  --icfill: var(--c60, var(--color-bg));
+}
+
+.detail {
+  padding: 14px 16px;
+}
+
+.detail h3 {
+  margin: 2px 0 8px;
+  font: 700 22px/1.15 var(--font-heading);
+}
+
+.detail h4 {
+  margin: 14px 0 6px;
+  font: 700 12px/1.2 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.detail .btn {
+  margin-top: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+
+.tags li {
+  padding: 1px 8px;
+  font-size: 12px;
+  border: 1px solid var(--lo);
+  background: var(--color-surface);
+}
+
+.skillGroups > div {
+  margin-bottom: 18px;
+}
+
+.skillGroups h3 {
+  font: 700 13.5px/1.3 var(--font-heading);
+}
+
+.skillGroups p {
+  margin: 2px 0 8px;
+  opacity: 0.75;
+  font-size: 0.92em;
+}
+
+.careerList {
+  list-style: none;
+  padding: 0;
+}
+
+.careerList li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.careerList b {
+  display: block;
+}
+
+/* System monitor. */
+.chart {
+  display: block;
+  width: 100%;
+  height: 130px;
+  background: var(--c30, var(--color-text));
+  border: 1px solid var(--lo);
+  box-shadow: inset 1px 1px 0 var(--lo);
+}
+
+.grid {
+  stroke: var(--ln30, color-mix(in srgb, var(--color-bg) 22%, transparent));
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.plot {
+  fill: none;
+  stroke: var(--c10-on30, var(--color-accent));
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.dot {
+  fill: var(--c10-on30, var(--color-accent));
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.stats div {
+  padding: 6px 8px;
+  border: 1px solid var(--lo);
+  background: var(--panel);
+}
+
+.stats dt {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.stats dd {
+  margin: 0;
+  font: 600 18px var(--font-mono);
+}
+
+/* --- the real desktop, on wide screens ----------------------------------------------------- */
+
+@media (min-width: 64rem) {
+  .desk {
+    height: max(48rem, calc(100vh - 40px));
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .icons {
+    position: absolute;
+    top: 16px;
+    left: 14px;
+    z-index: 1;
+    display: grid;
+    margin: 0;
+  }
+
+  .win {
+    position: absolute;
+    margin: 0;
+    left: var(--x, var(--x0));
+    top: var(--y, var(--y0));
+  }
+
+  .win[data-closed] {
+    display: none;
+  }
+
+  .titleBar {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .titleBar:active {
+    cursor: grabbing;
+  }
+
+  .close {
+    display: grid;
+  }
+
+  .panel {
+    height: calc(100% - 30px);
+  }
+
+  .split {
+    height: 100%;
+  }
+
+  /* The 9B layout at 1440px wide (x as a share of the desk); dragging sets --x / --y. */
+  .welcome {
+    --x0: 9.03%;
+    --y0: 26px;
+    width: max(28rem, 38.9%);
+    height: 450px;
+  }
+
+  .work {
+    --x0: 49.45%;
+    --y0: 26px;
+    width: min(44.45%, calc(100% - var(--x0) - 8px));
+    height: 370px;
+  }
+
+  .monitor {
+    --x0: 49.45%;
+    --y0: 412px;
+    width: max(20rem, 26.4%);
+    height: 340px;
+  }
+}
+
+@media (max-width: 40rem) {
+  .info,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    max-width: 140px;
+  }
+
+  .tray {
+    display: none;
+  }
+
+  .task {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 30rem) {
+  .start {
+    display: none;
+  }
+}

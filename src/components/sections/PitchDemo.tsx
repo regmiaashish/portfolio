@@ -8,7 +8,7 @@ import {
 } from "react";
 
 import { type PitchError, type PitchState, usePitchStream } from "../../hooks/usePitchStream";
-import { useTheme } from "../../hooks/useTheme";
+import { useAppearance } from "../../appearance/appearance";
 import { useTurnstile } from "../../hooks/useTurnstile";
 import { pipelineLamp } from "../../lib/pitchPipeline";
 import { PITCH_MAX_LENGTH, type PitchField, validatePitchField } from "../../lib/pitchValidation";
@@ -41,7 +41,7 @@ function errorText(error: PitchError): string {
 
 /** The live Pitch Me form, agent progress, log and streamed pitch. */
 export function PitchDemo() {
-  const { theme } = useTheme();
+  const { scheme: theme } = useAppearance();
   // The container setter is kept apart: it's used as a `ref`, and the React Compiler treats any
   // object a ref is read from as a ref, which would make every other turnstile.* read "unsafe".
   const { containerRef: turnstileContainer, ...turnstile } = useTurnstile(

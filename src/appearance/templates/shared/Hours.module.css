@@ -1,0 +1,41 @@
+/* The shared-hours timeline of the v2 desktop designs (9A, 9B, 9C). Colours: the text
+   colour for working hours, the accent where both days overlap. */
+.hrs {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 84px repeat(48, 1fr);
+  gap: 1px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.name {
+  overflow: hidden;
+  padding-right: 6px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.row i {
+  height: 13px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.row i.on {
+  background: currentColor;
+}
+
+.row i.both {
+  background: var(--c10, var(--color-accent));
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: 84px repeat(4, 1fr);
+  margin-top: 3px;
+  opacity: 0.6;
+}

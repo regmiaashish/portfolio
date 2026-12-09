@@ -1,0 +1,30 @@
+/* Swiss Index (v1 · 4): international typographic style. Inter everywhere, heavy tight
+   headings, hairline rules, square corners. Fetched only when Swiss is in use. */
+@import "@fontsource-variable/inter/wght.css";
+
+:root[data-template="swiss"] {
+  --font-heading: "Inter Variable", "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+  --font-body: "Inter Variable", "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+  --font-mono: "Inter Variable", "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+  --heading-weight: 800;
+  --heading-tracking: -0.045em;
+  --heading-transform: none;
+  --border-width: 1px;
+  --radius-input: 0;
+  --radius-panel: 0;
+  --radius-pill: 0;
+  --shadow-panel: none;
+  --shadow-lift: none;
+  --color-panel-border: var(--color-text);
+  /* Flat print: no blueprint grid or glow behind panels. */
+  --color-grid: transparent;
+  --color-glow: transparent;
+  --color-glow-signal: transparent;
+  --container-max: 82.5rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 1.75rem);
+}
+
+:root[data-template="swiss"] body {
+  font-size: 1rem;
+  line-height: 1.45;
+}

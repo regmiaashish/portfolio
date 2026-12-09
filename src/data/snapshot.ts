@@ -13,5 +13,6 @@ export const contentSnapshot: SiteContent = {
   projects,
   career,
   skills: skillGroups,
+  appearance: { template: "console", palette: "marigold" },
   updated_at: "1970-01-01T00:00:00Z",
 };

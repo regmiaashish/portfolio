@@ -19,8 +19,10 @@ import {
 } from "../lib/workFilters";
 import styles from "./Page.module.css";
 import workStyles from "./WorkPage.module.css";
+import { useTerminalVoice } from "../appearance/voice";
 
 export function WorkPage() {
+  const terminal = useTerminalVoice();
   const { projects, profile } = useContent().content;
   usePageMeta({
     title: "Work",
@@ -61,8 +63,8 @@ export function WorkPage() {
           <StackFilter options={options} selected={selected} onToggle={toggle} onClear={clear} />
           <p className={`mono ${workStyles.result}`} role="status">
             {selected.length === 0
-              ? `showing all ${projects.length} projects`
-              : `showing ${visible.length} of ${projects.length} projects`}
+              ? `${terminal ? "showing" : "Showing"} all ${projects.length} projects`
+              : `${terminal ? "showing" : "Showing"} ${visible.length} of ${projects.length} projects`}
           </p>
         </div>
 

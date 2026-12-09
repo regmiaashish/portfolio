@@ -54,7 +54,9 @@ afterEach(() => {
   vi.unstubAllEnvs();
   cleanup();
   localStorage.clear();
-  document.documentElement.removeAttribute("data-theme");
+  document.documentElement.removeAttribute("data-template");
+  document.documentElement.removeAttribute("data-palette");
+  document.documentElement.removeAttribute("style");
   mediaQueries.dark = false;
   mediaQueries.finePointer = false;
 });

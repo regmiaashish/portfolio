@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
 import { useContent } from "../../hooks/useContent";
-import { useTheme } from "../../hooks/useTheme";
 import { TransitionLink, TransitionNavLink } from "../motion/TransitionLink";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
@@ -12,7 +11,6 @@ import { NAV_LINKS } from "./navLinks";
 
 export function Header() {
   const { profile } = useContent().content;
-  const { theme, toggleTheme } = useTheme();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
 
@@ -37,8 +35,6 @@ export function Header() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
-
-  const nextTheme = theme === "dark" ? "light" : "dark";
 
   return (
     <header className={styles.header}>
@@ -67,16 +63,6 @@ export function Header() {
               ))}
             </ul>
           </nav>
-
-          <Button
-            variant="ghost"
-            iconOnly
-            onClick={toggleTheme}
-            aria-label={`Switch to ${nextTheme} theme`}
-            title={`Switch to ${nextTheme} theme`}
-          >
-            <Icon name={theme === "dark" ? "sun" : "moon"} />
-          </Button>
 
           <Button
             ref={menuButtonRef}

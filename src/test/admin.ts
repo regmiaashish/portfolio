@@ -42,6 +42,7 @@ export function adminContentFixture(): AdminContent {
     })),
     career: contentSnapshot.career.map((entry, index) => ({ ...entry, id: uuid(100 + index), position: index })),
     skills: contentSnapshot.skills.map((group, index) => ({ ...group, id: uuid(200 + index), position: index })),
+    appearance: { template: "console", palette: "marigold" },
     updated_at: "2026-10-14T10:00:00Z",
   };
 }

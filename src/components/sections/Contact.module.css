@@ -53,7 +53,7 @@
   gap: var(--space-1);
   margin: var(--space-4) 0 0;
   padding: var(--space-4) 0 0;
-  border-top: 1px solid var(--color-panel-border);
+  border-top: var(--border-width) solid var(--color-panel-border);
   list-style: none;
 }
 

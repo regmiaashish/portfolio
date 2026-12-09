@@ -91,7 +91,7 @@ describe("StatusBar", () => {
 
     const bar = screen.getByRole("complementary", { name: "Live system status" });
     expect(bar).toHaveTextContent(/kathmandu \d{2}:\d{2}/);
-    expect(bar).toHaveTextContent(/5 projects live/);
+    expect(bar).toHaveTextContent(/10 projects live/);
     expect(bar).not.toHaveAttribute("aria-live");
   });
 });
