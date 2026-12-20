@@ -117,8 +117,10 @@ async function install(page: Page, guard: Guard, baseURL: string): Promise<void>
   await page.context().route("**/*", async (route) => {
     const request = route.request();
     const url = new URL(request.url());
-    // The local server, and the browser's own pages (Chrome's PDF viewer is an extension).
-    if (url.origin === local || url.protocol === "chrome-extension:") return route.continue();
+    // The local server, and the browser's own pages (Chrome's PDF viewer is an extension that
+    // also loads chrome://resources styles in newer Chrome versions).
+    const browserOwn = url.protocol === "chrome-extension:" || url.protocol === "chrome:";
+    if (url.origin === local || browserOwn) return route.continue();
     if (url.origin !== API_ORIGIN) {
       guard.problems.push(`blocked external request: ${request.method()} ${url.href}`);
       return route.abort("blockedbyclient");
