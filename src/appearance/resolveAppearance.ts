@@ -1,8 +1,8 @@
 import { type Appearance, DEFAULT_APPEARANCE, toAppearance } from "./registry";
 
-/** How long a first visitor waits for the admin's choice before seeing the default look.
- * Zero in unit tests, which render the default straight away (resolveAppearance is tested
- * on its own). */
+/** How long a page load waits for the admin's current choice before falling back (to the
+ * visitor's cached look, or the default on a first visit). Zero in unit tests, which decide
+ * straight away (resolveAppearance is tested on its own). */
 export const FIRST_VISIT_WAIT_MS = import.meta.env.MODE === "test" ? 0 : 1500;
 
 export interface AppearanceInputs {
@@ -19,18 +19,19 @@ export interface AppearanceInputs {
 }
 
 /**
- * Which look to show, or null to keep waiting (first visit only).
+ * Which look to show, or null to keep waiting.
  *
  * The look is decided once per page load and then kept: switching template under a visitor
- * who is already reading would rebuild the whole page. So:
- * - a returning visitor gets the look from their cached content straight away; if the admin
- *   changed it since, the new one arrives with the API response and shows on the next visit;
- * - a first visitor has no cache, so the site waits briefly for the API and shows the admin's
- *   choice from the start, falling back to the default if the API is slow or down.
+ * who is already reading would rebuild the whole page. So every page load waits briefly for
+ * the API, and a look the admin just changed shows on the next visit, not the one after:
+ * - when the API answers in time, its look wins;
+ * - when it's slow or down, a returning visitor gets the look from their cached content and a
+ *   first visitor gets the default.
  */
 export function resolveAppearance(inputs: AppearanceInputs): Appearance | null {
   if (inputs.preview) return inputs.preview;
-  if (inputs.source !== "snapshot") return toAppearance(inputs.contentAppearance) ?? DEFAULT_APPEARANCE;
-  if (inputs.settled || inputs.timedOut) return DEFAULT_APPEARANCE;
-  return null;
+  const lookOf = (value: unknown) => toAppearance(value) ?? DEFAULT_APPEARANCE;
+  if (inputs.source === "api") return lookOf(inputs.contentAppearance);
+  if (!inputs.settled && !inputs.timedOut) return null;
+  return inputs.source === "cache" ? lookOf(inputs.contentAppearance) : DEFAULT_APPEARANCE;
 }

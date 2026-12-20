@@ -89,6 +89,17 @@ test.describe("on a phone", () => {
   }
 });
 
+test("a returning visitor gets the admin's current look, not the one in their cached content", async ({ page }) => {
+  // Cached on an earlier visit, before the admin switched the site back to Console.
+  const stale = { ...apiContent, appearance: { template: "blocks", palette: "tomato" } };
+  await page.addInitScript((cached) => localStorage.setItem("site-content-v1", cached), JSON.stringify(stale));
+
+  await page.goto("/");
+  await expect(page.getByTestId("status-bar")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-template", apiContent.appearance.template);
+  await expect(page.locator("html")).toHaveAttribute("data-palette", apiContent.appearance.palette);
+});
+
 // Phase 11: the admin's chosen look. Palettes are applied through a constructed stylesheet and
 // each template is a lazy chunk with self-hosted fonts; the guard fails on any CSP violation.
 for (const { id: template, suggestedPalette: palette } of TEMPLATES.filter((t) => t.id !== "console")) {

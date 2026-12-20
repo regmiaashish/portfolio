@@ -14,12 +14,21 @@ describe("resolveAppearance", () => {
     expect(resolveAppearance({ ...base, settled: true })).toEqual(DEFAULT_APPEARANCE);
   });
 
-  it("uses a returning visitor's cached look straight away", () => {
-    expect(resolveAppearance({ ...base, source: "cache", contentAppearance: zine })).toEqual(zine);
+  it("waits for the API on a return visit too, so a look the admin just changed shows at once", () => {
+    const cached = { ...base, source: "cache", contentAppearance: zine } as const;
+    const blocks = { template: "blocks", palette: "tomato" } as const;
+    expect(resolveAppearance(cached)).toBeNull();
+    expect(resolveAppearance({ ...cached, source: "api", contentAppearance: blocks, settled: true })).toEqual(blocks);
+  });
+
+  it("falls back to a returning visitor's cached look when the API is slow or down", () => {
+    const cached = { ...base, source: "cache", contentAppearance: zine } as const;
+    expect(resolveAppearance({ ...cached, timedOut: true })).toEqual(zine);
+    expect(resolveAppearance({ ...cached, settled: true })).toEqual(zine);
   });
 
   it("treats a cache from before Phase 11, or an unknown look, as the default", () => {
-    expect(resolveAppearance({ ...base, source: "cache" })).toEqual(DEFAULT_APPEARANCE);
+    expect(resolveAppearance({ ...base, source: "cache", timedOut: true })).toEqual(DEFAULT_APPEARANCE);
     expect(
       resolveAppearance({ ...base, source: "api", contentAppearance: { template: "gone", palette: "putty" } }),
     ).toEqual(DEFAULT_APPEARANCE);
